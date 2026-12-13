@@ -5,6 +5,7 @@ import { CommandPalette } from "@/components/command-palette";
 import { DotGrid } from "@/components/dot-grid";
 import { GridIntersections } from "@/components/grid-intersections";
 import { Navbar } from "@/components/navbar";
+import { OtherProjects } from "@/components/other-projects";
 import { PixelCat } from "@/components/pixel-cat";
 
 export function MainShell({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export function MainShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main>{children}</main>
+        <OtherProjects />
 
         <footer>
           <div className="site-section flex items-end justify-between gap-6 px-5 py-7 sm:px-6">

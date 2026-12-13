@@ -139,6 +139,37 @@ a {
   border-left: 1px solid var(--edge);
 }
 
+.other-projects {
+  position: relative;
+  z-index: 40;
+  margin: 20px;
+  max-width: 320px;
+}
+
+.other-project-preview {
+  transform-origin: top center;
+  animation: project-preview-in 180ms ease-out;
+}
+
+@media (min-width: 1280px) {
+  .other-projects {
+    position: fixed;
+    top: 160px;
+    left: calc(50% + 424px);
+    width: min(240px, calc(50vw - 448px));
+    margin: 0;
+  }
+}
+
+@keyframes project-preview-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .other-project-preview { animation: none; }
+}
+
 .site-section {
   position: relative;
   background: var(--background);
