@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import Race from '../components/Race.astro';
+import '../styles/ticket.css';
+import Journey from '../components/Journey.astro';
+import StationAbout from '../components/StationAbout.astro';
+import StationSkills from '../components/StationSkills.astro';
+import StationProjects from '../components/StationProjects.astro';
+import StationExperience from '../components/StationExperience.astro';
+import StationContact from '../components/StationContact.astro';
+import Opening from '../components/Opening.astro';
+import PortfolioIndex from '../components/PortfolioIndex.astro';
+import { portfolio as p } from '../content';
+import { scenes } from '../scenes/manifest';
+const ui = p.controls;
+---
+<html lang="en" data-stage="loading">
+  <head>
+    <link rel="license" type="text/plain" href="/models/CREDITS.txt" title="Horse and rider credits" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" as="image" href="/scenes/entry.webp" media="(orientation: landscape)" />
+    <link rel="preload" as="image" href="/scenes/entry-phone.webp" media="(orientation: portrait)" />
+    <title>{p.person.name}, {p.person.role}</title>
+    <meta name="description" content={p.person.summary} />
+    <meta name="theme-color" content="#060505" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <main id="film">
+    <Opening name={p.person.name} role={p.person.role} />
+    <header class="topbar">
+      <div class="byline" aria-hidden="true">
+        <span>{p.person.name}</span>
+        <small>{p.person.role}</small>
+      </div>
+      <div class="access">
+        <a class="chip back-home" data-back-home href="/#home" aria-label={`${ui.simple} — ${ui.backToPortfolio}`} title={ui.backToPortfolio} hidden>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+          <span>{ui.simple}</span>
+        </a>
+        <a class="chip topbar-link" href={p.contact.resume} target="_blank" rel="noopener">
+          {ui.resume}<span class="sr-only"> PDF ({ui.newTab})</span>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg>
+        </a>
+        <button type="button" class="chip read-work" popovertarget="portfolio">{ui.contact}</button>
+      </div>
+    </header>
+    <Journey />
+
+    <StationAbout />
+    <StationSkills />
+    <StationProjects />
+    <StationExperience />
+    <StationContact />
+    <button class="ride-on" data-ride-on hidden aria-label={p.race.discover}>{p.race.continue} <span aria-hidden="true">↘</span></button>
+
+    <div class="track">
+      {scenes.map((s) => <div data-scene={s.id} aria-hidden="true" style={`height: ${s.lengthVh}vh`} />)}
+    </div>
+
+    </main>
+    <PortfolioIndex />
+    <Race />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+mounted.glb and the Contact flyer image /world/rider-copy.webp include adaptations of
+
+Horse Rig by CreativeMachine
+https://sketchfab.com/3d-models/horse-rig-bd71883bad9845389ef4ec2801004801
+Free Rigged Male Basemesh by Filip
+https://sketchfab.com/3d-models/free-rigged-male-basemesh-b8de3373addd4decac40400ee96c62e0
+
+Both source works are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Changes include reorientation, scaling, replacement horse skeleton and weights,
+head and eye extraction, removal of original rigs and clips, new shading, clothing,
+hair, tack, Meshopt compression and a halftone rendering for the flyer.
+
+selvedge.glb includes forearm geometry adapted from the same Free Rigged Male
+Basemesh by Filip under CC BY 4.0. Changes include a new fit, topology,
+pigmentation, mounted pose, weights, skeleton and animation. The head is an
+original Selvedge fitting made with KeenTools FaceBuilder and refined in
+Blender. The clothing, grips, hair and movement are project-specific.
+/world/selvedge-copy.webp is a halftone render of the new rider with
+CreativeMachine's adapted Horse Rig. The legacy print is preserved.

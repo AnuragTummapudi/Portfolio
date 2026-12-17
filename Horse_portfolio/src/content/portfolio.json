@@ -1,0 +1,468 @@
+{
+  "person": {
+    "name": "Anurag Tummapudi",
+    "role": "AI Engineer",
+    "summary": "AI engineer and CS undergraduate who has shipped LLM-powered products to real users: tool-using agents with memory, RAG and semantic search, LLM scoring with structured outputs and evals, and Python/FastAPI and SQL backends deployed with Docker.",
+    "location": "India",
+    "openTo": "AI / ML engineering roles",
+    "timezone": "Asia/Kolkata"
+  },
+  "contact": {
+    "email": "anuragtummapudi@gmail.com",
+    "github": "https://github.com/AnuragTummapudi",
+    "linkedin": "https://www.linkedin.com/in/AnuragTummapudi",
+    "resume": "/resume.pdf"
+  },
+  "education": [
+    {
+      "school": "SRM University AP",
+      "degree": "B.Tech in Computer Science and Engineering, AI & Future Technologies",
+      "period": "Expected 2028",
+      "detail": "CGPA 9.55 / 10. Coursework in data structures and algorithms, DBMS, machine learning, operating systems and computer networks; Kalvium AI/ML and full-stack program."
+    }
+  ],
+  "skills": [
+    {
+      "group": "LLMs & agents",
+      "items": [
+        "Prompt engineering",
+        "Tool / function calling",
+        "Structured JSON outputs",
+        "Agent memory",
+        "RAG",
+        "Embeddings",
+        "Vector search",
+        "LLM evals"
+      ]
+    },
+    {
+      "group": "Search & recommendation",
+      "items": [
+        "Semantic search",
+        "Retrieval",
+        "Ranking",
+        "Personalisation",
+        "pgvector"
+      ]
+    },
+    {
+      "group": "Backend & data",
+      "items": [
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "WebSockets",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ]
+    },
+    {
+      "group": "Languages & frontend",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "Java",
+        "C++",
+        "Swift",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Flutter"
+      ]
+    },
+    {
+      "group": "DevOps & tools",
+      "items": [
+        "Docker",
+        "Cloud deployment",
+        "GitHub Actions",
+        "Git",
+        "Linux",
+        "LiveKit",
+        "STT / TTS pipelines",
+        "Razorpay"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Freelance",
+      "title": "Full-Stack & AI Developer",
+      "period": "Jun 2026 – Present",
+      "place": "Remote",
+      "points": [
+        "Built IELTS Top and OET Pulse end to end: LLM answer scoring with rubric prompts and structured JSON outputs (band scores and feedback) served from a Python backend.",
+        "Grounded feedback with RAG over rubrics and sample answers, and built an eval set comparing model scores against reference bands to tune prompts for consistency.",
+        "Designed the PostgreSQL schema for users, attempts and scores; shipped with Docker and cloud deploys, Razorpay payments and Flutter apps for Android and iOS."
+      ]
+    },
+    {
+      "company": "Indus AI",
+      "title": "AI Engineering Intern",
+      "period": "Jul 2025 – Dec 2025",
+      "place": "Remote / Hybrid",
+      "points": [
+        "Built conversational voice agents with LLM tool calling and session memory, integrating speech-to-text, orchestration and text-to-speech in LiveKit.",
+        "Cut speech-response latency by 67%, from 600 ms to 200 ms, by optimising streaming handoffs, response chunking and STT/TTS bottlenecks.",
+        "Built dashboards (React, Node.js, MongoDB) to monitor conversations, tool calls and agent behaviour, used to review and improve LLM output quality."
+      ]
+    },
+    {
+      "company": "JTPL",
+      "title": "Founding Associate Engineer",
+      "period": "Jun 2025 – Nov 2025",
+      "place": "Remote",
+      "points": [
+        "Built HarSewa.in, a government-scheme discovery platform (React, Node.js, MongoDB), owning the REST APIs, data models and search over scheme content."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "IELTS Top & OET Pulse",
+      "url": "https://app.ieltstop.com",
+      "stack": [
+        "Python",
+        "LLMs",
+        "RAG",
+        "PostgreSQL",
+        "Flutter"
+      ],
+      "summary": "Exam-prep products that score written answers with an LLM against official rubrics and return band scores with grounded feedback.",
+      "highlight": "Eval set against reference bands to keep scoring consistent"
+    },
+    {
+      "name": "NMMS Academy",
+      "url": "https://nmmsacademy.in",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "Embeddings",
+        "LLMs"
+      ],
+      "summary": "End-to-end NMMS scholarship exam prep platform with question banks, mock tests, progress tracking, a weak-topic recommender and embedding-based semantic search.",
+      "highlight": "Used by thousands of students"
+    },
+    {
+      "name": "IPLAuction.fun",
+      "url": "https://iplauction.fun",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Redis",
+        "WebSockets"
+      ],
+      "summary": "Real-time IPL auction platform with live bidding, player pools, team budgets and Redis-backed state for concurrent auction sessions.",
+      "highlight": "15K+ users"
+    },
+    {
+      "name": "LocalFlow",
+      "url": "https://localflow.in",
+      "stack": [
+        "Swift",
+        "macOS",
+        "WhisperKit",
+        "Apple Speech",
+        "XCTest"
+      ],
+      "summary": "macOS dictation app that routes between Whisper and Apple Speech, inserts text into the active app with global shortcuts, and formats per application.",
+      "highlight": "XCTest coverage for formatting and technical identifiers"
+    }
+  ],
+  "achievements": [
+    "7× hackathon winner, including the Grand Prize at HackSRM 7.0 and Runner-Up at the SysML 2.0 Hackathon, IISc Bangalore (federated learning on edge devices).",
+    "Co-authored “Cybersecurity and Privacy Challenges in Federated Learning for Medical Imaging”, poster at CAICS 2026, IISc Bengaluru.",
+    "Syndicate board member at Next Tech Lab AP, leading and mentoring students across labs.",
+    "2× ETHGlobal participant."
+  ],
+  "controls": {
+    "simple": "Simple view",
+    "backToPortfolio": "Back to simple portfolio",
+    "resume": "Résumé",
+    "newTab": "Opens in a new tab",
+    "contact": "Work & contact",
+    "skip": "Skip intro",
+    "ride": "Scroll to ride",
+    "sound": "Ambience",
+    "on": "on",
+    "off": "off",
+    "graphics": "Graphics quality",
+    "music": "Music",
+    "play": "Play music",
+    "pause": "Pause music",
+    "loading": "Loading landscape",
+    "route": "Route",
+    "choose": "Choose a stop",
+    "close": "Close",
+    "swipe": "Swipe up to ride",
+    "changeDetail": "Switch to",
+    "high": "High detail",
+    "low": "Low detail",
+    "musicError": "Retry music",
+    "musicBusy": "Starting music",
+    "index": "Contents",
+    "intro": "Overview",
+    "education": "Education",
+    "recognition": "Recognition",
+    "location": "Based in",
+    "study": "Studying",
+    "available": "Open to",
+    "mail": "Say hi",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "time": "local time",
+    "stop": "Stop",
+    "of": "of",
+    "travel": "Riding to",
+    "arrive": "Arrived at",
+    "photo": "The mounted rider in the mountain meadow",
+    "peel": "Peel the sticker",
+    "remarks": "Remarks",
+    "name": "Name",
+    "clockIn": "In",
+    "clockOut": "Out",
+    "employer": "Employer",
+    "read": "Read",
+    "pickJob": "Pick a job to read the work",
+    "projectKeys": "Enter or right arrow for the next card, left arrow for the previous one",
+    "turn": "Lift to turn",
+    "tap": "Tap to turn",
+    "turnKeys": "Use arrow keys to turn",
+    "card": "card",
+    "skillsHelp": "Use the arrow keys to explore checked skills",
+    "proof": "shipped in",
+    "page": "Next page. Current page",
+    "allDetails": "Full experience"
+  },
+  "music": {
+    "src": "/music/tame-impala-loser.mp3",
+    "title": "Loser",
+    "artist": "Tame Impala"
+  },
+  "stations": {
+    "about": {
+      "intro": "CS undergraduate shipping LLM products to real users: tool-using agents with memory, RAG search, and LLM scoring with evals, on Python backends.",
+      "studying": "B.Tech CSE (AI & Future Technologies), SRM University AP, CGPA 9.55, graduating 2028",
+      "sticker": "7× hackathon winner",
+      "note": "Grand Prize at HackSRM 7.0, and six more wins.",
+      "label": "About"
+    },
+    "skills": {
+      "key": "Check marks show where a skill shipped.",
+      "proof": {
+        "Prompt engineering": [
+          "IELTS Top"
+        ],
+        "Tool / function calling": [
+          "Indus AI voice agents"
+        ],
+        "Structured JSON outputs": [
+          "IELTS Top"
+        ],
+        "Agent memory": [
+          "Indus AI voice agents"
+        ],
+        "RAG": [
+          "IELTS Top"
+        ],
+        "Embeddings": [
+          "NMMS Academy"
+        ],
+        "Vector search": [
+          "NMMS Academy"
+        ],
+        "LLM evals": [
+          "IELTS Top"
+        ],
+        "Semantic search": [
+          "NMMS Academy"
+        ],
+        "Retrieval": [
+          "IELTS Top",
+          "HarSewa.in"
+        ],
+        "Personalisation": [
+          "NMMS Academy"
+        ],
+        "Python": [
+          "IELTS Top",
+          "NMMS Academy"
+        ],
+        "Node.js": [
+          "IPLAuction",
+          "Indus AI",
+          "HarSewa.in"
+        ],
+        "REST APIs": [
+          "HarSewa.in"
+        ],
+        "WebSockets": [
+          "IPLAuction"
+        ],
+        "PostgreSQL": [
+          "IELTS Top",
+          "NMMS Academy"
+        ],
+        "MongoDB": [
+          "Indus AI",
+          "HarSewa.in"
+        ],
+        "Redis": [
+          "IPLAuction"
+        ],
+        "TypeScript": [
+          "IPLAuction"
+        ],
+        "Swift": [
+          "LocalFlow"
+        ],
+        "React": [
+          "Indus AI",
+          "HarSewa.in"
+        ],
+        "Next.js": [
+          "IPLAuction"
+        ],
+        "Flutter": [
+          "IELTS Top"
+        ],
+        "Docker": [
+          "IELTS Top"
+        ],
+        "Cloud deployment": [
+          "IELTS Top"
+        ],
+        "LiveKit": [
+          "Indus AI voice agents"
+        ],
+        "STT / TTS pipelines": [
+          "Indus AI voice agents"
+        ],
+        "Razorpay": [
+          "IELTS Top"
+        ]
+      },
+      "label": "Skills",
+      "touch": "Tap a checked skill to see where it shipped.",
+      "point": "Point to a checked skill to see where it shipped."
+    },
+    "projects": {
+      "stamp": "Shipped",
+      "label": "Projects"
+    },
+    "experience": {
+      "hint": "Select a row",
+      "current": "still clocked in",
+      "label": "Experience"
+    },
+    "contact": {
+      "headline": "For hire",
+      "caption": "Horse not included.",
+      "take": "Take one",
+      "hint": "to copy my email",
+      "copied": "Email copied.",
+      "last": "That was the last one. Email copied.",
+      "failed": "Copy failed. Select the email above.",
+      "label": "Contact"
+    }
+  },
+  "race": {
+    "title": "The Last Ride",
+    "event": "Five Lines",
+    "start": "Start",
+    "finish": "Finish",
+    "continue": "Ride on",
+    "discover": "Scroll or ride on to the race",
+    "eventLine": "Alpine sprint",
+    "invite": "Race four riders through eight gates and over three low rails. First across the line wins.",
+    "length": "510 m",
+    "distance": "Course",
+    "lane": "Starting post",
+    "seat": "03",
+    "download": "Extra download",
+    "unit": "MB",
+    "devices": "Keyboard or touch",
+    "enter": "Enter the race",
+    "decline": "Back to Contact",
+    "leave": "Return to portfolio",
+    "cancel": "Cancel",
+    "loading": "Opening the course…",
+    "bringing": "Loading horses, stands and sound…",
+    "warming": "Preparing the start…",
+    "retry": "Try again",
+    "problem": "The course couldn’t load. Check your connection or try low detail.",
+    "tip": "Keep between the red flags.",
+    "rule": "Press Space at a rail to keep your pace. Your horse will jump on its own if you miss the cue.",
+    "touch": "Hold Accelerate and steer with your other thumb. Tap Jump to keep your speed. Automatic jumps cost a little pace.",
+    "ready": "Hold ↑ or W to gallop",
+    "goTouch": "Hold Accelerate to gallop",
+    "gap": "ahead",
+    "behind": "behind",
+    "winMargin": "Won by",
+    "lossMargin": "Behind the winner",
+    "seconds": "s",
+    "metres": "m",
+    "speedUnit": "km/h",
+    "stretch": "Home stretch",
+    "go": "Go",
+    "jumpKey": "Space",
+    "jump": "Jump",
+    "rail": "Rail ahead",
+    "jumpReady": "Jump set",
+    "timed": "Timed jumps",
+    "riders": "Riders",
+    "obstacles": "Gates",
+    "rails": "Rails",
+    "result": "Race result",
+    "up": "Accelerate",
+    "down": "Brake",
+    "steer": "Steer",
+    "left": "Steer left",
+    "right": "Steer right",
+    "view": "Camera",
+    "esc": "Esc",
+    "cameraKey": "C",
+    "pause": "Pause",
+    "paused": "Race paused",
+    "resume": "Resume",
+    "restart": "Restart",
+    "skip": "Skip film",
+    "place": "Place",
+    "gate": "Gate",
+    "then": "Next",
+    "clipped": "Barrel hit",
+    "miss": "Gate missed",
+    "passed": "Clean",
+    "collect": "Ease off for the turn",
+    "sound": "Race sound",
+    "effects": "Hooves & effects",
+    "crowd": "Crowd & wind",
+    "music": "Music",
+    "detail": "Detail",
+    "on": "On",
+    "off": "Off",
+    "high": "High",
+    "low": "Low",
+    "time": "Time",
+    "best": "Best time",
+    "cleared": "Clean gates",
+    "again": "Race again",
+    "victory": "First place",
+    "second": "Second place",
+    "third": "Third place",
+    "fourth": "Fourth place",
+    "fifth": "Fifth place",
+    "chase": "Chase",
+    "saddle": "In the saddle",
+    "terrace": "Grandstand",
+    "shoulder": "Shoulder",
+    "overhead": "Overhead",
+    "move": "Use the arrow keys or WASD"
+  }
+}

@@ -1,0 +1,199 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101824;
+  --ink: #f3eddf;
+  --soft: #b2bdca;
+  --rule: #344253;
+  --blue: #9fc8ff;
+  --surface: #192534;
+  --copy: #cbd4dd;
+  --lamplight: #ffd587;
+
+  & ::selection {
+    background: #385779;
+    color: #fffaf0;
+  }
+
+  .skip,
+  .paper,
+  .emblem,
+  dialog,
+  .prose pre {
+    background-color: var(--surface);
+  }
+
+  .dock {
+    background: rgb(25 37 52 / 92%);
+    border-color: #ffffff1f;
+    box-shadow:
+      0 6px 22px #03091455,
+      inset 0 1px #ffffff09;
+  }
+  .dock :is(a, button) {
+    color: var(--copy);
+  }
+  .dock :is(a, button):is([aria-current], :hover, :focus-visible) {
+    background: #324358;
+    color: var(--ink);
+  }
+  .dock a[aria-current] svg {
+    fill: #9fc8ff26;
+  }
+  .dock :is(a, button) span {
+    color: var(--paper);
+  }
+
+  .name svg {
+    stroke: var(--blue);
+  }
+  .wave i,
+  .soundbars i {
+    background: var(--blue);
+  }
+  .socials,
+  .position ul,
+  .showcase p,
+  .secondary p {
+    color: var(--copy);
+  }
+  .position li::marker {
+    color: #849aae;
+  }
+  .emblem svg[color] {
+    color: var(--blue);
+  }
+  .lab li:not(:last-child)::before,
+  .lab li:not(:first-child)::after {
+    background: #536579;
+  }
+  .lab li:first-child::after {
+    box-shadow: 0 0 0 4px #9fc8ff21;
+  }
+
+  .preview-trigger,
+  .prose a:not(.paper),
+  .contact-text a {
+    text-decoration-color: #72859b;
+  }
+  .preview:has(.popover) .preview-trigger,
+  .preview-trigger:is(:hover, :focus-visible),
+  .prose a:hover,
+  .contact-text a:hover {
+    text-decoration-color: var(--blue);
+  }
+  .paper {
+    border-color: var(--rule);
+    box-shadow: 0 14px 38px #03091480;
+  }
+  main:has(.popover)::before {
+    background-color: #050b154a;
+  }
+
+  /* Use the same inks for the pen strokes and a darker wash inside each sketch. */
+  .project-shot .sketch {
+    color: var(--blue);
+  }
+  #ipl .sketch {
+    color: #ff9f87;
+  }
+  #nmms .sketch {
+    color: var(--lamplight);
+  }
+  #ari .sketch {
+    color: #93d8b3;
+  }
+  .sketch path[fill] {
+    fill: color-mix(in srgb, currentColor 17%, var(--paper));
+  }
+  .project-shot img {
+    box-shadow:
+      0 0 0 1px #ffffff20,
+      0 14px 30px -8px #03091488;
+  }
+  .project-shot:is(:hover, :focus-visible) img {
+    box-shadow:
+      0 0 0 1px #ffffff38,
+      0 20px 34px -8px #030914ab;
+  }
+
+  /* Physical prints retain cream borders and dark lettering in both modes. */
+  .keepsake button[aria-haspopup] {
+    color: var(--ink);
+  }
+  .keepsake button[aria-haspopup]:is(:hover, :focus-visible) {
+    color: var(--blue);
+  }
+  .keepsake button img {
+    border-color: #eee9df;
+    box-shadow: 0 3px 10px #03091480;
+  }
+  .hanging .print {
+    background: #eee9df;
+    color: #272824;
+    --soft: #545652;
+    box-shadow: 0 9px 20px #03091480;
+  }
+  .album .print {
+    background: transparent;
+  }
+  dialog::backdrop {
+    background: #030914b5;
+  }
+  .arrows button,
+  .close {
+    background: #223246;
+    color: var(--ink);
+    border-color: #45586d;
+  }
+  .arrows button:is(:hover, :focus-visible),
+  .close:is(:hover, :focus-visible) {
+    background: var(--blue);
+    color: var(--paper);
+  }
+
+  /* Keep article code legible when the light Highlight.js sheet is loaded. */
+  .prose .hljs,
+  .prose .hljs [class^="hljs-"] {
+    background: transparent;
+    color: var(--ink);
+  }
+  .prose .hljs :is(.hljs-keyword, .hljs-type, .hljs-deletion) {
+    color: #ffaaa3;
+  }
+  .prose .hljs :is(.hljs-title, .hljs-function) {
+    color: #d5b8ff;
+  }
+  .prose .hljs :is(.hljs-attr, .hljs-literal, .hljs-number, .hljs-variable) {
+    color: var(--blue);
+  }
+  .prose .hljs :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+    color: #a8dfbc;
+  }
+  .prose .hljs :is(.hljs-built_in, .hljs-symbol) {
+    color: var(--lamplight);
+  }
+  .prose .hljs .hljs-comment {
+    color: var(--soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .dock,
+  .emblem,
+  .paper,
+  .prose pre,
+  .position ul,
+  .showcase p,
+  .secondary p,
+  .socials,
+  .role,
+  .dates,
+  time,
+  .credits {
+    transition:
+      background-color 240ms ease,
+      color 200ms ease,
+      border-color 240ms ease;
+  }
+}

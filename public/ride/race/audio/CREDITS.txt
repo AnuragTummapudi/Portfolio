@@ -1,0 +1,51 @@
+The Last Ride • Sound credits and recording manifest • 16 December 2026
+
+This game uses recordings from Mixkit under the Sound Effects Free License.
+Mixkit / Envato is the provider. The catalogue does not credit individual
+recordists for these items. Attribution is voluntary. The licence covers
+use in a finished web game. Keep raw files private. Do not redistribute
+stock recordings, package the sounds with project source, or register
+them for content identification. Serve the edits as part of the game only.
+https://mixkit.co/license/modal/sfxFree/
+https://mixkit.co/terms/
+
+Recorded master IDs, edits and uses in stands.mp3 (stereo, 96 kb/s)
+
+https://mixkit.co/free-sound-effects/crowd/
+364   Big crowd talking loop         Cut, filtered, mixed with distant stands
+462   Huge crowd cheering victory   Cut and layered for the winning ovation
+610   Cheering crowd loud whistle   Trimmed to a second layer of near applause
+https://mixkit.co/free-sound-effects/sports/
+2097  Ambient sports crowd sound    Two excerpts for conversation and excitement
+362   Stadium crowd light applause  Near stand swell and short crowd reactions
+2111  Crowd at the stadium          Trimmed transient behind the applause
+https://mixkit.co/free-sound-effects/wind/
+1267  Wind in the top of the mountain  New excerpt from the portfolio master
+
+Recorded master IDs, edits and uses in tack.mp3 (mono, 112 kb/s)
+
+https://mixkit.co/free-sound-effects/horse/
+77    Horse fast gallop in the dirt         Eight individual contact transients
+78    Horse fast walking on dirt ground     Five isolated slow hoof strikes
+75    Horse stallion snore                  Trimmed short exhalation
+80    Hard big horse snort                  Filtered and retimed snort
+https://mixkit.co/free-sound-effects/download/404/
+404   Dusty debris short fall               Four sand and gravel scuffs
+https://mixkit.co/free-sound-effects/metal/
+2838  Keys moving and clicking              Retimed as bridle hardware
+2177  Metal grill quick hit                 Pitch dropped and layered with 77
+https://mixkit.co/free-sound-effects/bell/
+1743  Cowbell sharp hit                     Pitched down for the starter and gates
+
+Additional leather recording for tack.mp3
+
+EricsSoundschmiede, boots_leather_bend_creaking_squeeze.wav (454624)
+https://freesound.org/people/EricsSoundschmiede/sounds/454624/
+CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+No attribution required. Four excerpts of the published HQ MP3 were cut,
+filtered and slowed for the sound of leather flexing in the saddle.
+
+Production edits include gain matching, EQ, individual fades, overlapping
+loop seams, stereo layering and MP3 compression. Sounds follow the horse
+rig's foot contacts, the rider, camera and race events. The portfolio song
+is separate. These licences do not apply to music.

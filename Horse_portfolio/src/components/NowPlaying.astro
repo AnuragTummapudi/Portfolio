@@ -1,0 +1,20 @@
+---
+import { portfolio } from '../content';
+interface Props { src: string; title: string; artist: string }
+const { src, title, artist } = Astro.props;
+const ui = portfolio.controls;
+---
+<span class="music" data-music data-src={src} data-state="paused" hidden>
+  <button class="chip" type="button" data-music-toggle aria-keyshortcuts="M"
+    data-play={ui.play} data-pause={ui.pause} data-error={ui.musicError} aria-label={ui.play}
+    title={`${title} — ${artist} (M)`} aria-describedby="music-track">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path class="play" d="M4 2 L14 8 L4 14Z"/>
+      <path class="pause" d="M4 2h2.8v12H4zM10 2h2.8v12H10z"/>
+    </svg>
+    <span class="music-label">{ui.music}</span>
+    <span class="track-title" id="music-track">{title}<span>{artist}</span></span>
+    <span class="retry">{ui.musicError}</span>
+  </button>
+  <span class="sr-only" role="status" data-track-status data-busy={ui.musicBusy}></span>
+</span>

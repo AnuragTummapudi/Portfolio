@@ -1,0 +1,7 @@
+Recorded sound effects from Mixkit (https://mixkit.co), Mixkit Sound Effects Free License (https://mixkit.co/license/).
+Source IDs: 78 horse fast walking on dirt (hoof-*), 80 hard big horse snort, 75 horse stallion snore (horse-breath),
+1762 stallion horse neigh, 195 creaky door open, 189 creaky closing wood door, 1270 footsteps on stones loop (step-stone-*),
+1921 walking on grass (step-grass-*), 404 dusty debris short fall (land), 1267 wind in the top of the mountain (amb-wind),
+1238 windy humming forest with birds (amb-birds).
+Local edits: individual strikes cut with scripts/slice-onsets.py, loudness normalised, loops crossfaded, MP3 encoding.
+Originals (not shipped): models-src/sounds/.

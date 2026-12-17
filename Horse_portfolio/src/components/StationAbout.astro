@@ -1,0 +1,123 @@
+---
+import { portfolio as p } from '../content';
+const ui = p.controls;
+import Station from './Station.astro';
+const { person, contact } = p;
+const about = p.stations.about;
+const [count, ...rest] = about.sticker.split(' ');
+---
+<Station id="about" no={1} of={5} label={p.stations.about.label} paper="notice">
+  <h2 class="st-name">{person.name}</h2>
+  <p class="st-role">{person.role}</p>
+  <p class="st-summary">{about.intro}</p>
+  <dl class="st-facts">
+    <div><dt>{ui.location}</dt><dd>{person.location}{person.timezone && <span class="st-time" data-local-time data-suffix={ui.time} data-tz={person.timezone}></span>}</dd></div>
+    <div><dt>{ui.study}</dt><dd>{about.studying}</dd></div>
+    <div><dt>{ui.available}</dt><dd>{person.openTo}</dd></div>
+    <div><dt>{ui.mail}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+  </dl>
+
+  <footer class="st-foot">
+    <span class="st-sign" aria-hidden="true">{person.name.split(' ')[0]}
+      <svg viewBox="0 0 98 10" fill="none"><path d="M2 8Q46 -1 95 3M22 9Q49 6 68 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </span>
+  <!-- the sticker covers a pencil note written to fit under it; peel it to read it -->
+  <div class="st-spot" data-sticker-spot>
+    <p class="st-note" tabindex="-1">{about.note}</p>
+    <span class="st-residue" aria-hidden="true"></span>
+    <button type="button" class="sticker" data-sticker aria-label={`${ui.peel}, ${about.sticker}`}>
+      <span class="sticker-face" data-sticker-face aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="st-ring" d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0" /></defs>
+          <circle cx="50" cy="50" r="41" class="ring" />
+          <text class="ring-text"><textPath href="#st-ring" textLength="193" lengthAdjust="spacing">{rest.join(' ')} · {rest.join(' ')} ·</textPath></text>
+          <text x="50" y="61" class="big" text-anchor="middle">{count}</text>
+        </svg>
+      </span>
+      <span class="sticker-flap-wrap" aria-hidden="true"><span class="sticker-flap" data-sticker-flap></span></span>
+    </button>
+  </div>
+  </footer>
+</Station>
+
+<style>
+  .st-name { margin: .75rem 0 0; font: 400 2.55rem/1 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; }
+  .st-role { margin: 0.3rem 0 0; font-weight: 620; color:#485340; }
+  .st-summary { margin: 0.8rem 0 0; text-wrap: pretty; }
+  .st-facts { margin: 0.95rem 0 0; display: grid; gap: 0.4rem; border-top: 1px solid rgb(35 30 24 / 0.16); padding-top: 0.8rem; }
+  .st-facts div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem; }
+  .st-facts dt { color: var(--pencil); }
+  .st-facts dd { margin: 0; overflow-wrap: anywhere; }
+  .st-facts a { color: var(--ink); text-decoration-color: rgb(35 30 24 / 0.35); text-underline-offset: 0.15em; }
+  .st-facts a:hover { text-decoration-color: currentColor; }
+  .st-time { color: var(--pencil); font-variant-numeric: tabular-nums; }
+  .st-time::before { content: ' · '; }
+
+  /* sticker: die-cut vinyl with a white margin, sheen follows the pointer */
+  .st-foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; margin-top: 0.6rem; min-height: 5.6rem; }
+  /* graphite: soft grey with a little bleed, never the ink colour */
+  .st-sign { font: italic 400 1.5rem/1 'Instrument Serif', Georgia, serif; color: #6b6458; text-shadow: 0 0 0.6px rgb(80 74 64 / 0.6); transform: rotate(-6deg); margin: 0 0 0.5rem 0.3rem; }
+  .st-spot { position: relative; width: 5.6rem; height: 5.6rem; margin-right: 0.4rem; }
+  .st-note {
+    position: absolute; inset: 0.3rem 0; padding: 0.6rem 0.55rem; margin: 0; display: grid; /* roomy box: the grain mask clips at its edge */ place-items: center; text-align: center;
+    font: italic 400 0.8rem/1.08 'Instrument Serif', Georgia, serif; color: var(--graphite); text-shadow: 0 0 0.5px rgb(80 74 64 / 0.6);
+    transform: rotate(-7deg); outline: none; border-radius: 50%;
+    opacity: 0; visibility: hidden; transition: opacity 0.9s 0.25s var(--ease-out);
+  }
+  .st-residue {
+    position: absolute; inset: 0.15rem; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, transparent 58%, rgb(120 105 80 / 0.1) 66%, transparent 71%);
+    box-shadow: inset 0 0 0 1px rgb(120 105 80 / 0.12);
+  }
+  /* graphite leaves broken, grainy strokes: mask the letters with fine noise */
+  .st-sign, .st-note { -webkit-mask-image: var(--grain); mask-image: var(--grain); }
+  .st-note:focus-visible { box-shadow: 0 0 0 2px rgb(35 30 24 / 0.5); }
+  .is-peeled .st-note { opacity: 1; visibility: inherit; } /* inherit: a hidden card must hide its note too */
+  .is-peeled .st-residue { opacity: 1; transition: opacity 0.6s; }
+
+  .sticker {
+    --sx: 30%; --sy: 25%;
+    position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none;
+    transform: rotate(-9deg); border-radius: 50%;
+  }
+  .sticker:active { cursor: grabbing; }
+  .sticker:focus-visible { outline-offset: 4px; border-radius: 50%; }
+  .sticker-face, .sticker-flap {
+    position: absolute; inset: 0; border-radius: 50%; border: 0.2rem solid #f6f2ea;
+  }
+  .sticker-face {
+    background:
+      radial-gradient(circle at var(--sx) var(--sy), rgb(255 255 255 / 0.32), transparent 42%),
+      radial-gradient(circle at 50% 50%, #2b3a31, #1d2822);
+    box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.35);
+  }
+  .sticker-face svg { width: 100%; height: 100%; display: block; }
+  .ring { fill: none; stroke: #ffd9a8; stroke-width: 0.8; stroke-dasharray: 1.6 2.2; }
+  .ring-text { font: italic 400 10.5px 'Instrument Serif', Georgia, serif; fill: #ece4d6; letter-spacing: 0.04em; }
+  .big { font: 400 34px 'Instrument Serif', Georgia, serif; fill: #ffd9a8; }
+  .sticker-flap-wrap { position: absolute; inset: 0; filter: drop-shadow(-2px 4px 3px rgb(0 0 0 / 0.28)); pointer-events: none; }
+  .sticker-flap {
+    display: none; transform-origin: 0 0;
+    background: linear-gradient(var(--fold, 135deg), #fbf9f4, #dcd6ca 55%, #c9c2b4); /* the backing: matte, catches light at the fold */
+  }
+  .sticker.is-free { pointer-events: none; }
+
+  @media (max-width: 40rem) {
+    .st-name { font-size: 2.04rem; }
+    .st-spot { width: 4.8rem; height: 4.8rem; }
+    .st-note { inset: 0.25rem 0; padding: 0.45rem 0.4rem; font-size: 0.7rem; }
+    .st-foot { min-height: 4.8rem; margin-top: 0.4rem; }
+  }
+
+  .st-sign { width:5rem; color:#354031; font-size:1.85rem; margin:0 auto .55rem .3rem; }
+  .st-sign svg {display:block; width:100%;margin-left:-.45rem}
+  .st-note {font-size:.88rem; padding:.5rem .42rem;}
+  .st-facts a {font-weight:550;display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;overflow-wrap:anywhere}
+  .st-facts div:last-child {align-items:baseline}
+  @media(max-width:40rem){
+    .st-facts div {grid-template-columns:4.35rem 1fr;}
+    .st-facts {row-gap:.3rem}
+    .st-facts a {font-size:clamp(.78rem,3.58vw,.92rem)}
+    .st-note {font-size:.79rem; padding:.3rem;}
+  }
+</style>

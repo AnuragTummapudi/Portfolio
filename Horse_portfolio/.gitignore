@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+_archive/
+.DS_Store
+.impeccable/review/
+
+# raw model sources (converted into public/models)
+models-src/*.fbx
+models-src/dl/
+models-src/sounds/
+models-src/world/

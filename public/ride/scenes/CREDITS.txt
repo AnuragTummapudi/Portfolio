@@ -1,0 +1,1 @@
+entry.webp and entry-phone.webp — locally rendered startup frames from this project’s procedural src/scripts/clouds.ts shader, captured in Chrome without controls.

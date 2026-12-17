@@ -1,0 +1,122 @@
+---
+import { portfolio as p } from '../content';
+const ui = p.controls;
+import Station from './Station.astro';
+const { person, contact } = p;
+const c = p.stations.contact;
+
+// each tab tears along its own ragged line, and no two were cut quite straight. Fixed per build.
+const rand = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1 + 1) % 1;
+const tabs = Array.from({ length: 7 }, (_, t) => {
+  const edge = Array.from({ length: 15 }, (_, i) => `${((i / 14) * 100).toFixed(1)}% ${(0.12 + rand(t * 31 + i) * 0.3).toFixed(2)}rem`);
+  return `--up: polygon(0 0, 100% 0, ${[...edge].reverse().join(', ')}); --down: polygon(${edge.join(', ')}, 100% 100%, 0 100%); --cut: ${((rand(t + 5) - 0.5) * 1.1).toFixed(2)}deg; --gust: ${(-rand(t + 9) * 3).toFixed(2)}s`;
+});
+---
+<Station id="contact" no={5} of={5} label={p.stations.contact.label} paper="flyer">
+  <h2 class="fl-head">{c.headline}</h2>
+  <div class="fl-ad">
+    <figure class="fl-photo">
+      <img src="/world/rider-copy.webp" data-selvedge-print="/world/selvedge-copy.webp" width="480" height="434" alt={ui.photo} loading="lazy" />
+      <figcaption>{c.caption}</figcaption>
+    </figure>
+    <div class="fl-who">
+      <p class="fl-name">{person.name}</p>
+      <p>{person.role}. {ui.available} {person.openTo.replaceAll(' / ', '\u00a0/\u00a0')}.</p>
+      <p>{person.location}{person.timezone && <>, <span data-local-time data-suffix={ui.time} data-tz={person.timezone}></span></>}</p>
+    </div>
+  </div>
+  <a class="fl-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+  <ul class="fl-links">
+    <li><a href={contact.github} rel="me noopener" target="_blank">{ui.github}<span class="sr-only"> ({ui.newTab})</span></a></li>
+    <li><a href={contact.linkedin} rel="me noopener" target="_blank">{ui.linkedin}<span class="sr-only"> ({ui.newTab})</span></a></li>
+    <li><a href={contact.resume} target="_blank">{ui.resume}<span class="sr-only"> PDF ({ui.newTab})</span></a></li>
+  </ul>
+  <p class="fl-take">
+    <button type="button" data-tabs-take aria-describedby="fl-says">{c.take}</button>
+    <span id="fl-says" role="status" data-tabs-says data-copied={c.copied} data-last={c.last} data-failed={c.failed}>{c.hint}</span>
+  </p>
+  <!-- for the mouse and the finger; the button above does the same from the keyboard -->
+  <div class="fl-tabs" data-tabs data-email={contact.email} aria-hidden="true">
+    {tabs.map((style, i) => (
+      <span class="fl-slot" data-tab={i} style={style}>
+        <span class="fl-tab"><span class="fl-text"><b>{person.name}</b><br />{contact.email}</span></span>
+      </span>
+    ))}
+  </div>
+</Station>
+
+<style>
+  .fl-head, .fl-photo img { -webkit-mask-image: var(--toner); mask-image: var(--toner); }
+  .fl-head { margin: 0.1rem 0 0 -0.04em; font: 800 4.6rem/0.95 var(--ui); letter-spacing: -0.045em; word-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .fl-ad { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; margin-top: 0.7rem; align-items: start; }
+  .fl-photo { margin: 0; }
+  .fl-photo img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+  .fl-photo figcaption { margin-top: 0.3rem; white-space: nowrap; font-size: 0.75rem; line-height: 1.2; }
+  .fl-who { display: grid; gap: 0.4rem; }
+  .fl-who p { margin: 0; text-wrap: pretty; }
+  .fl-who .fl-name { font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
+
+  .fl-email:hover, .fl-links a:hover { text-decoration-color: currentColor; }
+  .fl-email { display: block; margin-top: 0.7rem; padding: 0.35rem 0; font-weight: 700; font-size: 1.42rem; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); text-decoration-color: rgb(35 30 24 / 0.45); white-space: nowrap; }
+  .fl-links { margin: 0; padding: 0; list-style: none; display: flex; gap: 1.5rem; font-weight: 600; }
+  .fl-links a { display: block; padding: 0.35rem 0; color: var(--ink); text-decoration-color: rgb(35 30 24 / 0.45); }
+
+  .fl-take { margin: 0.35rem 0 0.5rem; display: flex; align-items: baseline; gap: 0.7rem; }
+  .fl-take button { margin: 0 0 0 -0.3rem; padding: 0.35rem 0.3rem; border: 0; background: none; color: inherit; font: 800 1.125rem/1.2 var(--ui); letter-spacing: -0.01em; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; white-space: nowrap; outline-offset: 0; }
+
+  /* the fringe: the flyer's own paper, cut into strips that stay joined at the top */
+  .fl-tabs { display: flex; gap: 1.5px; height: var(--fringe); margin-inline: calc(-1 * var(--pad)); }
+  .fl-slot { position: relative; flex: 1; perspective: 30rem; }
+  /* what is left on the flyer after a tab is gone, hidden behind the tab until then */
+  .fl-slot::before { content: ''; position: absolute; inset: -1px 0 auto; height: calc(0.5rem + 1px); background: linear-gradient(rgb(96 74 8 / 0.16) 0 0), var(--stock); clip-path: var(--up); }
+  .fl-tab {
+    position: absolute; inset: 0; display: grid; place-items: center; cursor: grab;
+    background: linear-gradient(rgb(96 74 8 / 0.16), rgb(96 74 8 / 0.13) 30%, rgb(70 52 0 / 0.26)), linear-gradient(90deg, rgb(255 255 255 / 0.14), transparent 45%, rgb(70 52 0 / 0.08)), var(--stock); /* the loose end curls away from the light */ touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    transform-origin: 50% 0; rotate: var(--cut); transition: transform 0.5s cubic-bezier(.2,.85,.25,1);
+    border-top: 1px dashed rgb(35 30 24 / 0.35);
+  }
+  .fl-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.71rem; line-height: 1.25; white-space: nowrap; pointer-events: none; }
+  .fl-text b { font-weight: 700; }
+  .fl-tab:hover { transform: rotateX(16deg) translateY(1px); }
+  .fl-slot.is-held { z-index: 2; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35)); }
+  .fl-slot.is-held .fl-tab { cursor: grabbing; transition: none; }
+  /* torn, or half torn: the tab keeps the other half of the ragged edge */
+  .fl-slot:is(.is-held, .is-torn, .is-loose) .fl-tab { clip-path: var(--down); border-top-color: transparent; }
+  .fl-slot.is-gone .fl-tab { display: none; }
+  /* in the hand, or on its way to the ground: off the flyer, so it no longer swings with it */
+  .fl-slot.is-loose { position: fixed; z-index: 4; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 8px 7px rgb(0 0 0 / 0.4)); }
+  .fl-slot.is-loose::before { display: none; }
+  .fl-slot.is-loose .fl-tab { transition: none; }
+
+  /* the loose ends lift in the wind */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.station.is-open) .fl-slot:not(.is-held) { animation: lift 3.1s var(--gust) ease-in-out infinite; transform-origin: 50% 0; }
+  }
+  @keyframes lift { 0%, 100% { transform: none; } 30% { transform: perspective(30rem) rotateX(9deg); } 55% { transform: perspective(30rem) rotateX(2deg) rotate(0.5deg); } 75% { transform: perspective(30rem) rotateX(6deg) rotate(-0.3deg); } }
+
+  @media (max-width: 40rem) {
+    .fl-head { font-size: min(4.05rem, 16.8vw); }
+    .fl-ad { grid-template-columns: 6.4rem 1fr; gap: 0.8rem; margin-top: 0.45rem; }
+    .fl-who { gap: 0.2rem; }
+    .fl-email { margin-top: 0; padding: 0.5rem 0; font-size: min(1.25rem, 5.4vw); }
+    .fl-text { font-size: 0.66rem; }
+    .fl-links a, .fl-take button { padding-block: 0.6rem; } /* finger room */
+    .fl-take { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fl-tab { transition: none; } }
+
+  .fl-head {letter-spacing:-.04em}
+  .fl-who .fl-name {line-height:1.05;}
+  .fl-who p {color:#312c18}
+  .fl-photo img {transform:rotate(-1.5deg)}
+  .fl-links a,.fl-take button,.fl-email {display:flex; align-items:center; min-height:44px;}
+  .fl-email {font-size:clamp(1rem,5.15vw,1.42rem);letter-spacing:-.025em;}
+  .fl-links {justify-content:space-between;gap:.7rem;}
+  .fl-take {align-items:center; margin:0; border-top:1px dashed #483b16a8;}
+  .fl-take button {white-space:nowrap}
+  @media(max-width:40rem) {
+    .fl-head {font-size:min(4.35rem,17vw);}
+    .fl-who .fl-name {font-size:1.08rem;}
+    .fl-text {font-size:.68rem;}
+  }
+</style>

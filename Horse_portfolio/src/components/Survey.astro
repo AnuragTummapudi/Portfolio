@@ -1,0 +1,35 @@
+---
+import { terrainHeight } from '../scripts/terrain';
+
+// Print the contour lines of the east meadow. Linear crossings on the same
+// diagonal triangles throughout the grid keep saddles unambiguous.
+const lines:string[]=[];
+const grid=Array.from({length:25},(_,j)=>Array.from({length:39},(_,i)=>
+  [i*6,j*6,terrainHeight(49+i,-24+j)]));
+function trace(a:number[],b:number[],c:number[]) {
+  const v=[a,b,c];
+  const lo=Math.min(a[2],b[2],c[2]),hi=Math.max(a[2],b[2],c[2]);
+  for(let level=Math.ceil(lo*4)/4;level<hi;level+=.25){
+    const points:string[]=[];
+    v.forEach((p,i)=>{
+      const q=v[(i+1)%3];
+      if((p[2]>level)===(q[2]>level))return;
+      const t=(level-p[2])/(q[2]-p[2]);
+      points.push([0,1].map(j=>(p[j]+(q[j]-p[j])*t).toFixed(1)).join(' '));
+    });
+    if(points.length===2)lines.push('M'+points.join('L'));
+  }
+}
+for(let j=0;j<24;j++)for(let i=0;i<38;i++){
+  const a=grid[j][i], b=grid[j][i+1],c=grid[j+1][i],d=grid[j+1][i+1];
+  trace(a,b,c);trace(b,c,d);
+}
+---
+<svg width="228" height="144" viewBox="0 0 228 144" aria-hidden="true" class="contours">
+  <path d={lines.join('')} stroke="currentColor" stroke-width=".8" stroke-linecap="round" fill="none"/>
+</svg>
+<style>
+  .contours { pointer-events:none; position:absolute; right:calc(0px - var(--margin)); top:.25rem; color:#547259; opacity:.45; width:14rem; height:auto; mask-image:linear-gradient(90deg,transparent,#000 60%); }
+  @media(max-width:47rem){ .contours {width:10rem;opacity:.28;top:.6rem} }
+  @media(max-width:36rem){ .contours {width:8rem;top:.5rem;opacity:.2} }
+</style>

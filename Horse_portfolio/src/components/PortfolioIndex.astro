@@ -1,0 +1,138 @@
+---
+import { portfolio as p } from '../content';
+import Survey from './Survey.astro';
+const ui = p.controls;
+const {projects,experience,skills}=p.stations;
+const sections=[['intro',ui.intro],['proj',projects.label],['exp',experience.label],['skills',skills.label],['edu',ui.education],['ach',ui.recognition]];
+---
+<div id="portfolio" popover class="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <select aria-label={ui.index} data-section>
+      <option value="" disabled selected>{ui.index}</option>
+      {sections.map(([id,label])=><option value={'h-'+id}>{label}</option>)}
+    </select>
+    <nav aria-label={ui.index}>
+      {sections.map(([id,label])=><button type="button" data-jump={'h-'+id}>{label}</button>)}
+    </nav>
+    <button type="button" class="chip" popovertarget="portfolio" popovertargetaction="hide">{ui.close}
+      <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="m3 3 12 12M3 15 15 3"/></svg>
+    </button>
+  </div>
+  <section class="sheet-intro" id="h-intro" tabindex="-1" aria-labelledby="sheet-title">
+    <Survey/>
+    <h2 id="sheet-title">{p.person.name}</h2>
+    <p class="role">{p.person.role} <span>{p.person.location}</span></p>
+    <p class="lede">{p.person.summary}</p>
+    <p class="availability">{ui.available} {p.person.openTo}.</p>
+    <div class="contact-row">
+      <a href={`mailto:${p.contact.email}`}>{p.contact.email}</a>
+      <a href={p.contact.linkedin} rel="me noopener" target="_blank">{ui.linkedin}<span class="sr-only"> ({ui.newTab})</span></a>
+      <a href={p.contact.github} rel="me noopener" target="_blank">{ui.github}<span class="sr-only"> ({ui.newTab})</span></a>
+      <a href={p.contact.resume} rel="noopener" target="_blank">{ui.resume} PDF<span class="sr-only"> ({ui.newTab})</span></a>
+    </div>
+  </section>
+  <section aria-labelledby="h-proj">
+    <h2 id="h-proj" tabindex="-1">{projects.label}</h2>
+    {p.projects.map(pr=>(
+      <article class="entry project">
+        <h3>{pr.url ? <a href={pr.url} rel="noopener" target="_blank">{pr.name}
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M2 14 13 3M3 3h10v10"/></svg>
+          <span class="sr-only"> ({ui.newTab})</span>
+        </a> : pr.name}</h3>
+        <p>{pr.summary}</p>
+        {pr.highlight && <p class="evidence">{pr.highlight}</p>}
+        <p class="stack">{pr.stack.join(' · ')}</p>
+      </article>
+    ))}
+  </section>
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp" tabindex="-1">{experience.label}</h2>
+    {p.experience.map((e,i)=>(
+      <article class="entry role-entry" tabindex="-1" id={`role-${i}`}>
+        <header><h3>{e.company}</h3><p class="when">{e.period}</p></header>
+        <p class="position">{e.title} · {e.place}</p>
+        <ul>{e.points.map(pt=><li>{pt}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills" tabindex="-1">{skills.label}</h2>
+    <dl>{p.skills.map(s=><div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+  </section>
+  <section aria-labelledby="h-edu">
+    <h2 id="h-edu" tabindex="-1">{ui.education}</h2>
+    {p.education.map(ed=>(
+      <article class="entry"><header><h3>{ed.school}</h3><p class="when">{ed.period}</p></header>
+        <p>{ed.degree}. {ed.detail}</p></article>
+    ))}
+  </section>
+  <section aria-labelledby="h-ach">
+    <h2 id="h-ach" tabindex="-1">{ui.recognition}</h2>
+    <ul>{p.achievements.map(a=><li>{a}</li>)}</ul>
+  </section>
+  <footer><a href={`mailto:${p.contact.email}`}>{p.contact.email}</a><button type="button" data-jump="h-intro">{ui.intro}</button></footer>
+</div>
+<style>
+  .sheet {
+    --margin:clamp(1.375rem,4vw,3.25rem);
+    color-scheme:light; background:var(--stock); color:var(--ink); font-size:1rem; line-height:1.56;
+    inset:0 0 0 auto; margin:0; padding:0 max(var(--margin),env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) max(var(--margin),env(safe-area-inset-left));
+    width:min(47rem,100vw); height:100dvh; max-width:none; max-height:none; border:none;
+    overflow:auto; overscroll-behavior:contain; scroll-padding-top:calc(5rem + env(safe-area-inset-top));
+    scrollbar-width:thin; scrollbar-color:#a2ae9e transparent; translate:100% 0;
+    transition:translate .36s var(--ease-out),overlay .36s allow-discrete,display .36s allow-discrete;
+  }
+  .sheet:popover-open { translate:0; }
+  @starting-style { .sheet:popover-open {translate:100% 0} }
+  .sheet::backdrop { background:#07130f66; }
+  .sheet-head { display:flex; position:sticky; top:0; background:var(--stock); border-bottom:1px solid var(--ink); z-index:2;
+    font-size:.875rem; font-weight:540; gap:1rem; justify-content:space-between; align-items:center; padding:max(.5rem,env(safe-area-inset-top)) 0 .5rem; }
+  nav {display:flex; flex-wrap:wrap; gap:0 1rem; }
+  button {min-width:44px;min-height:44px}
+  select {display:none; background:none; color:var(--ink); border:0; min-height:44px; padding:0; font:inherit;}
+  .sheet-head .chip { color:var(--ink); font-weight:650; }
+  .sheet :focus-visible { scroll-margin-top:1rem; outline-color:var(--copper); box-shadow:none; }
+  button:hover, a:hover { color:var(--copper); text-decoration:underline; text-underline-offset:.25em; }
+  .sheet-intro {position:relative; padding-block:2.25rem 0;}
+  .role, .sheet-intro h2 {position:relative;}
+  .sheet-intro h2 {line-height:1; margin:0; font-size:clamp(2.55rem,7.8vw,3.85rem); letter-spacing:-.026em; border:0; padding:0}
+  p,ul,dl,h2,h3,dd {margin:0; text-wrap:pretty}
+  .role {margin-top:.625rem; font-size:1.0625rem; font-weight:630;}
+  .role span { color:var(--muted); margin-left:.75em; font-weight:460; }
+  .lede {margin-top:1.5rem; font-size:1.08rem; max-width:57ch}
+  .availability {margin-top:.625rem; color:var(--muted);}
+  .contact-row { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.5rem; margin-top:.875rem; }
+  .contact-row a,footer a { display:inline-flex; align-items:center; min-height:44px; font-size:.94rem; font-weight:580; }
+  .contact-row a:first-child {margin-right:auto; color:var(--copper);}
+  h2 {font:400 2.45rem/1.1 var(--serif); margin:2.25rem 0 0; padding-bottom:.7rem; border-bottom:1px solid var(--ink);}
+  h3 {font-size:1.18rem; font-weight:670; line-height:1.35;}
+  h3 a {display:inline-flex; gap:.55em; align-items:baseline; text-decoration:none; min-height:2rem;}
+  h3 svg {stroke:var(--copper); stroke-width:1.6; fill:none;}
+  header {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; margin-bottom:.6rem; gap:.25rem}
+  .entry {padding:1.25rem 0; border-bottom:1px solid var(--rule)}
+  .entry:last-child {padding-bottom:0; border-bottom:0}
+  .when,.stack {font-size:.875rem; color:var(--muted);}
+  .stack {margin-top:.35rem}
+  .evidence {margin-top:.45rem; font-size:.9375rem; font-weight:560; color:var(--copper)}
+  .position {font-weight:550; margin-top:-.3rem;}
+  ul {padding:0 0 0 1.1rem; margin-top:1rem}
+  li+li {margin-top:.65rem}
+  li::marker {color:var(--copper)}
+  dl div {padding:.75rem 0; display:grid; grid-template-columns:12rem 1fr; gap:.75rem}
+  dt {color:var(--muted); font-weight:570}
+  footer {display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin-top:2.5rem; padding-top:1rem; border-top:1px solid}
+  @media(max-width:47rem){
+    .sheet-head {gap:.5rem;}
+    nav {display:none}
+    select {display:block; font-size:1rem}
+    .contact-row {gap:0 1.25rem;}
+    .contact-row a:first-child {width:100%}
+    .lede {font-size:1rem}
+    dl div {grid-template-columns:1fr;gap:.15rem}
+    .sheet-intro {padding-top:1.7rem;}
+    .sheet-intro h2 {font-size:clamp(2.05rem,10.4vw,3.15rem)}
+    h2 {font-size:2.1rem}
+    h3 a {align-items:center;min-height:44px}
+  }
+  @media(prefers-reduced-motion:reduce) { .sheet {transition:none} }
+</style>

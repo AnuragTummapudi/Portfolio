@@ -1,0 +1,486 @@
+/* The last two dock controls set the time of day and the soundscape. */
+.dock .theme-toggle svg {
+  position: absolute;
+  transition:
+    opacity 0.22s,
+    transform 0.44s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.dock .theme-toggle .sun-icon,
+:root[data-theme="dark"] .dock .theme-toggle .moon-icon {
+  opacity: 0;
+  transform: rotate(-110deg) scale(0.2);
+}
+:root[data-theme="dark"] .dock .theme-toggle .sun-icon {
+  opacity: 1;
+  transform: none;
+  color: #ffd58b;
+}
+.dock .sound-toggle[aria-pressed="true"] svg {
+  color: var(--blue);
+}
+.dock .sound-toggle[aria-pressed="true"]::after {
+  position: absolute;
+  content: "";
+  bottom: 2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+@media (max-width: 410px) {
+  .dock {
+    gap: 1px;
+    padding: 4px;
+  }
+  .dock :is(a, button) {
+    width: min(42px, calc((100vw - 44px) / 8));
+    height: 40px;
+  }
+  .dock button:last-child span {
+    right: 0;
+  }
+}
+.vista {
+  margin: 0 -5.4% 39px;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  image-rendering: pixelated;
+  user-select: none;
+  container-type: inline-size;
+}
+.scene button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.scene button:focus-visible {
+  outline: 2px dashed white;
+  box-shadow: 0 0 0 4px #102143;
+  border-radius: 5px;
+  outline-offset: 1px;
+}
+.scene[data-visible="false"] *,
+.scene[data-visible="false"] *::before,
+.scene[data-visible="false"] *::after {
+  animation-play-state: paused !important;
+}
+.pixels,
+.pixels::before,
+.pixels::after,
+.glints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pixels::before,
+.pixels::after {
+  content: "";
+  background: var(--day) center/100% 100% no-repeat;
+}
+.pixels::after {
+  background-image: var(--night);
+  opacity: 0;
+  transition: opacity 0.72s ease;
+}
+:root[data-theme="dark"] .pixels::after {
+  opacity: 1;
+}
+/* Transparent art has the same footprint in both palettes. */
+.celestial {
+  transform: translate(-50%, -50%);
+  width: 9.4%;
+  min-width: 44px;
+  aspect-ratio: 1;
+}
+.disc {
+  --day: url(/scenes/sky-day.png);
+  --night: url(/scenes/sky-night.png);
+  width: 6.46cqw;
+  aspect-ratio: 1;
+  margin: auto;
+  filter: drop-shadow(0 0 4px #fff1b0);
+  transition:
+    filter 0.45s,
+    scale 0.4s;
+}
+.disc::before,
+.disc::after {
+  transition:
+    transform 0.58s cubic-bezier(0.25, 0.1, 0.1, 1),
+    opacity 0.34s;
+}
+.disc::after {
+  transform: translateY(75%) scale(0.55);
+}
+:root[data-theme="dark"] .disc::after {
+  transform: none;
+  transition-delay: 0.17s;
+}
+:root[data-theme="dark"] .disc::before {
+  transform: translateY(75%) scale(0.55);
+  opacity: 0;
+}
+:root[data-theme="dark"] .disc {
+  filter: drop-shadow(0 0 5px #d1e9ff8c);
+}
+.celestial:is(:hover, :focus-visible) .disc {
+  scale: 1.14;
+}
+.glints i {
+  position: absolute;
+  background: #fffeed;
+  width: 0.86%;
+  height: 1px;
+  animation: glimmer 3.4s infinite;
+}
+.glints i:nth-child(3n)::before {
+  content: "";
+  position: absolute;
+  left: 47%;
+  top: -2px;
+  height: 5px;
+  width: 1px;
+  background: inherit;
+}
+:root[data-theme="dark"] .glints i {
+  background: #bbecff;
+}
+@keyframes glimmer {
+  0%,
+  34%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.97;
+    transform: translateX(3px);
+  }
+}
+.fireflies {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.75s;
+}
+:root[data-theme="dark"] .fireflies {
+  opacity: 1;
+}
+.fireflies i {
+  position: absolute;
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: #fffaad;
+  box-shadow: 0 0 6px 2px #ffbf44c9;
+  animation: firefly 6.7s ease-in-out infinite;
+}
+.fireflies i:nth-child(even) {
+  animation-duration: 5.3s;
+}
+@keyframes firefly {
+  0%,
+  15%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  74% {
+    opacity: 0.86;
+  }
+  46% {
+    opacity: 0.15;
+    transform: translate(1.2cqw, -1.4cqw);
+  }
+  to {
+    transform: translate(-1cqw, -4cqw);
+  }
+}
+.wildflowers {
+  inset: auto 5% 0;
+  width: 90%;
+  height: 26%;
+  clip-path: polygon(
+    0 0,
+    17% 4%,
+    40% 45%,
+    60% 45%,
+    83% 4%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+.wildflowers:has(.petals),
+.wildflowers:focus-visible {
+  clip-path: none;
+}
+.petals {
+  position: absolute;
+  pointer-events: none;
+}
+.petals i {
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  background: #ffcb28;
+  box-shadow: 1px 1px #e9652b;
+  border-radius: 50% 0;
+  animation: petal 1.22s ease-out both;
+}
+.petals i:nth-child(3n) {
+  background: #fffbea;
+  box-shadow: 1px 1px #eca3bd;
+}
+.petals i:nth-child(3n + 1) {
+  background: #ff958b;
+}
+:root[data-theme="dark"] .petals i {
+  background: #fff095;
+  box-shadow: 0 0 8px 3px #fff69a80;
+}
+@keyframes petal {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  14% {
+    opacity: 1;
+  }
+  54% {
+    transform: translate(var(--drift), var(--rise)) rotate(200deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(var(--drift) * 1.6 + 15px), -12px) rotate(470deg);
+    opacity: 0;
+  }
+}
+
+.seaside {
+  margin-top: 54px;
+  overflow: clip;
+  text-align: center;
+}
+.invitation {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 6px;
+  align-items: center;
+  font: 600 23px/1.2 var(--hand);
+  transform: rotate(-3deg);
+}
+.invitation svg {
+  transform: rotate(14deg);
+  transition: translate 0.25s;
+}
+.invitation:hover svg {
+  translate: 0 -4px;
+}
+.coast-window {
+  display: flex;
+  justify-content: center;
+}
+.coast {
+  flex: none;
+  width: min(100%, 1040px);
+  aspect-ratio: 480/182;
+  mask: url(/scenes/shore-edge.png) center/100% 100% no-repeat;
+}
+.coast .panorama {
+  --day: url(/scenes/coast-day.png);
+  --night: url(/scenes/coast-night.png);
+}
+.bluff {
+  --day: url(/scenes/bluff-day.png);
+  --night: url(/scenes/bluff-night.png);
+}
+.coast .celestial {
+  left: 40.63%;
+  top: 23%;
+}
+.coast .wildflowers {
+  height: max(16%, 44px);
+  clip-path: polygon(
+    0 0,
+    20% 0,
+    35% 48%,
+    65% 48%,
+    80% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+.coast .wildflowers:has(.petals),
+.coast .wildflowers:focus-visible {
+  clip-path: none;
+}
+.beacon {
+  left: 71.875%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+  height: 44%;
+  width: max(8%, 44px);
+}
+.lens,
+.beam {
+  position: absolute;
+  pointer-events: none;
+}
+.lens {
+  left: 50%;
+  top: 24%;
+  width: 14%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  transition:
+    box-shadow 0.48s,
+    background 0.5s;
+}
+.beacon[data-lit="true"] .lens,
+.beacon:hover .lens {
+  box-shadow:
+    0 0 6px 4px #ffcf57,
+    0 0 28px 13px #fff09e98;
+  background: #ffffdf;
+}
+.beam {
+  right: 50%;
+  top: 24%;
+  transform: translateY(-50%);
+  transform-origin: right center;
+  width: 49cqw;
+  height: 18cqw;
+  background: linear-gradient(90deg, transparent, #fff1aeaa 80%, #ffffeb);
+  clip-path: polygon(0 0, 100% 48%, 100% 52%, 0 100%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  animation: sweep 6s ease-in-out infinite;
+}
+@keyframes sweep {
+  0%,
+  100% {
+    rotate: -10deg;
+    scale: 0.08 0.3;
+  }
+  40%,
+  60% {
+    scale: 1;
+  }
+  50% {
+    rotate: 12deg;
+  }
+}
+.beacon[data-lit="true"] .beam {
+  opacity: 0.7;
+}
+:root[data-theme="dark"] .beam {
+  opacity: 0;
+}
+:root[data-theme="dark"] .beacon[data-lit="true"] .beam {
+  opacity: 0.49;
+}
+.sailboat {
+  width: 10%;
+  min-width: 44px;
+  aspect-ratio: 1.1;
+  bottom: 36%;
+  left: 31%;
+  transition: left 5.2s cubic-bezier(0.4, 0, 0.4, 1);
+}
+.sailboat[data-sailing="true"] {
+  left: 51%;
+}
+.sail {
+  --day: url(/scenes/boat-day.png);
+  --night: url(/scenes/boat-night.png);
+  animation: bob 3s ease-in-out infinite;
+}
+.sailboat[data-sailing="false"] .sail {
+  scale: -1 1;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(1.7deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-1.7deg);
+  }
+}
+.courier {
+  width: 11.25%;
+  bottom: 14.7%;
+  left: 46%;
+  min-height: 44px;
+}
+.courier[data-arrived="false"] {
+  animation: arrive-coast 1.98s linear both;
+}
+.courier canvas {
+  position: relative;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .courier canvas {
+  filter: brightness(0.87) saturate(0.92) drop-shadow(-1px 0 #ede5b879);
+}
+.shadow {
+  position: absolute;
+  background: #3f263797;
+  width: 84%;
+  height: 7%;
+  bottom: -1%;
+  border-radius: 50%;
+  filter: blur(0.7px);
+}
+@keyframes arrive-coast {
+  from {
+    transform: translateX(-318%);
+  }
+  to {
+    transform: none;
+  }
+}
+.courier[data-riding="true"] {
+  animation: depart-coast 0.88s ease-in both;
+}
+@keyframes depart-coast {
+  to {
+    transform: translateX(226%);
+  }
+}
+
+@media (max-width: 760px) {
+  .vista {
+    margin: 0 -12px 28px;
+  }
+  .coast {
+    width: min(145vw, 760px);
+  }
+}
+@media (max-width: 530px) {
+  .vista {
+    overflow: hidden;
+    mask: linear-gradient(90deg, transparent, black 5% 95%, transparent);
+  }
+  .wildflowers {
+    height: 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glints i {
+    opacity: 0.45;
+  }
+  .fireflies {
+    display: none;
+  }
+  .petals i {
+    transform: translate(var(--drift), calc(var(--rise) * 0.6));
+  }
+}

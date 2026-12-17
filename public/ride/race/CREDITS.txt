@@ -1,0 +1,41 @@
+The Last Ride · Five Lines
+Asset manifest and credits for Phase 7, 16 December 2026
+
+Original project work
+• venue.glb. Timber stands, canvas canopies, officials' towers, rails,
+  marquees and flagged oil drums. Source models-src/race/venue.blend.
+  Regenerate with scripts/race/venue.py in background Blender.
+• venue-ground.webp. Procedural sand and grit from scripts/race/venue-ground.py.
+  The runtime shader adds finish paint, churned dirt and hoof marks.
+• helmet.glb. Competition shell, peak, fittings and straps. Source
+  models-src/race/helmet.blend. Build with scripts/race/helmet.py and
+  scripts/race/helmet-pack.mjs. Race-specific groom compression and rig
+  attachment happen at runtime. The original hair and rider remain intact.
+• Crowd meshes, flags, race markings, clock, dust, course and camera
+  animation are built locally. The ImageGen concept board was used for
+  visual development only. No concept rendering is displayed by the game.
+
+Shared with the portfolio
+• /models/mounted.glb and /models/selvedge.glb use adaptations of
+  Horse Rig by CreativeMachine and Free Rigged Male Basemesh by Filip.
+  Both CC BY 4.0. Additional changes for Five Lines include coat and mane
+  variation, a braided mane, livery, gloves, headgear, posture, gallop
+  and turning corrections.
+  See /models/CREDITS.txt for original source links and modifications.
+  https://creativecommons.org/licenses/by/4.0/
+• /world/ground-color.webp and sky illumination use Poly Haven CC0
+  sources. See /world/CREDITS.txt. Alpine relief and sky shader are the
+  portfolio's original work. Fonts carry over from the site.
+
+Audio
+• /race/audio/stands.mp3 and /race/audio/tack.mp3 are edited sound banks.
+  See /race/audio/CREDITS.txt for every recording, creator where credited,
+  licence, source, processing and distribution restrictions.
+  Mixkit Sound Effects Free License https://mixkit.co/license/modal/sfxFree/
+  CC0 leather by EricsSoundschmiede https://freesound.org/people/EricsSoundschmiede/sounds/454624/
+  Keep raw recordings private. Do not distribute stock audio with source.
+• No new music. The owner's local portfolio song is a separate opt-in.
+  Its public use requires clearance or replacement.
+
+Byte counts and SHA-256 for the five race assets live in src/game/manifest.json.
+Regenerate after asset changes with node scripts/race/manifest.mjs.

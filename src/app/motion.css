@@ -1,0 +1,303 @@
+.opening {
+  display: none;
+}
+script[data-play] + .opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  cursor: pointer;
+  animation: curtain 2.75s ease both;
+}
+.signature {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  font: 450 min(5.8vw, 46px)/1.2 var(--serif);
+  letter-spacing: -0.048em;
+  animation: focus-name 2.4s cubic-bezier(0.22, 0.75, 0.25, 1) both;
+}
+.reel {
+  position: relative;
+  width: 0.26em;
+  height: 2.3em;
+  animation: expand 2.4s cubic-bezier(0.7, 0, 0.22, 1) both;
+}
+.reel img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2.28em;
+  height: 2.28em;
+  object-fit: cover;
+  border-radius: 22%;
+  opacity: 0;
+  animation: flip 0.54s 0.79s ease both;
+}
+.reel img:nth-child(2) {
+  animation-delay: 1.15s;
+  object-position: 83% center;
+  image-rendering: pixelated;
+}
+.reel img:nth-child(3) {
+  animation: arrive 0.79s 1.52s cubic-bezier(0.3, 0.72, 0.33, 1) both;
+}
+.intro-role {
+  position: absolute;
+  top: calc(50% + 2.1em);
+  font-size: clamp(14px, 2vw, 19px);
+  color: var(--soft);
+  animation: role 0.83s 0.16s ease both;
+}
+.skip-intro {
+  position: absolute;
+  bottom: 38px;
+  font-size: 14px;
+  color: var(--soft);
+}
+@keyframes focus-name {
+  0% {
+    opacity: 0.1;
+    filter: blur(9px);
+    transform: translateY(8px);
+  }
+  22%,
+  82% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-14px);
+  }
+}
+@keyframes role {
+  0%,
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(6px);
+  }
+  40%,
+  70% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes expand {
+  0%,
+  30% {
+    width: 0.26em;
+  }
+  48%,
+  100% {
+    width: 3em;
+  }
+}
+@keyframes flip {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg) scale(0.25);
+  }
+  36%,
+  70% {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(6deg) scale(0.92);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: rotate(12deg) scale(0.5);
+  }
+  38%,
+  63% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.55) translateY(-50%);
+  }
+}
+@keyframes curtain {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+script[data-play] ~ main .intro {
+  animation: settle 0.63s 2.1s ease-out both;
+}
+@keyframes settle {
+  from {
+    transform: translateY(12px);
+    filter: blur(5px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+:root[data-theme="dark"] .clouds {
+  --mist-top: #162337;
+  --mist-bottom: #455583;
+}
+.clouds {
+  --mist-top: #fffffc;
+  --mist-bottom: #b7d4f4;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: hidden;
+  pointer-events: none;
+}
+.clouds i {
+  position: absolute;
+  inset: -40% -10%;
+  background: linear-gradient(var(--mist-top) 0% 42%, var(--mist-bottom));
+  animation: mist 1.7s ease-in-out both;
+}
+/* Hold the ride's first frame until its document replaces this one. */
+.clouds::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #8796a4 url("/ride/scenes/entry.webp") center / cover;
+  animation: cloud-entry 0.36s 0.52s ease-in-out both;
+}
+@media (orientation: portrait) {
+  .clouds::after {
+    background-image: url("/ride/scenes/entry-phone.webp");
+  }
+}
+@keyframes cloud-entry {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.return-clouds {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  script[data-returning] ~ .return-clouds {
+    display: block;
+    animation: clear-return 1s forwards;
+  }
+  /* Play the same three cloud layers backwards from full cover. */
+  .clouds.return-clouds i {
+    animation-direction: reverse;
+    animation-delay: -0.76s;
+  }
+  .clouds.return-clouds i:nth-child(2) { animation-delay: -0.66s; }
+  .clouds.return-clouds i:nth-child(3) { animation-delay: -0.54s; }
+  .return-clouds::after {
+    animation: cloud-entry 0.32s ease-out reverse both;
+  }
+}
+@keyframes clear-return {
+  99% { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+.clouds i::before,
+.clouds i::after {
+  content: "";
+  --cloud: var(--mist-top);
+  position: absolute;
+  width: 100%;
+  height: 38vmin;
+  top: 2px;
+  transform: translateY(-100%);
+  background:
+    radial-gradient(
+      ellipse 20% 63% at 5% 93%,
+      var(--cloud) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 12% 44% at 22% 96%,
+      var(--cloud) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 19% 91% at 40% 96%,
+      var(--cloud) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 16% 64% at 62% 89%,
+      var(--cloud) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 10% 90% at 76% 98%,
+      var(--cloud) 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 18% 66% at 94% 90%,
+      var(--cloud) 99%,
+      transparent 100%
+    );
+}
+.clouds i::after {
+  top: auto;
+  bottom: 2px;
+  transform: translateY(100%) rotate(180deg);
+  --cloud: var(--mist-bottom);
+}
+.clouds i:nth-child(1) {
+  opacity: 0.76;
+  filter: blur(6px);
+}
+.clouds i:nth-child(2) {
+  animation-duration: 1.5s;
+  animation-delay: 0.1s;
+  transform-origin: center;
+  filter: drop-shadow(0 -10px 28px #8099bc45);
+}
+.clouds i:nth-child(3) {
+  animation-duration: 1.26s;
+  animation-delay: 0.23s;
+}
+@keyframes mist {
+  0% {
+    transform: translate(-5%, 105%);
+  }
+  46% {
+    transform: translate(1%, 12%);
+  }
+  58% {
+    transform: translate(3%, -12%);
+  }
+  100% {
+    transform: translate(9%, -105%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .opening,
+  .clouds {
+    display: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+Original ground, rock and lighting assets from Poly Haven (https://polyhaven.com), licensed CC0 (public domain).
+
+sky-light.hdr       Lilienstein HDRI (1K)            https://polyhaven.com/a/lilienstein
+ground-*.webp       Aerial Grass Rock texture (2K → 1024 px WebP)   https://polyhaven.com/a/aerial_grass_rock
+rock-*.webp         Rocky Terrain 02 texture (2K → 1024 px WebP)     https://polyhaven.com/a/rocky_terrain_02
+
+No attribution is required under CC0; credited here for provenance.
+
+rider-copy.webp incorporates models by CreativeMachine and Filip. See /models/CREDITS.txt for source links, changes and licences.
+
+alpine/relief.bin, alpine/surface.webp, alpine/schist.webp
+Original procedural elevation grid, local surface lighting atlas and fractured rock texture.
+Generated in this repository with node scripts/bake-range.mjs. No scans, photographs,
+external elevation data or reference-image pixels were used for these files.

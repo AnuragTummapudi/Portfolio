@@ -1,0 +1,122 @@
+---
+import { portfolio as p } from '../content';
+const ui = p.controls;
+import Station from './Station.astro';
+const { key, proof } = p.stations.skills;
+
+// every proven skill must be one the card lists, or the tick would point at nothing
+const listed = new Set(p.skills.flatMap((g) => g.items));
+const unknown = Object.keys(proof).filter((s) => !listed.has(s));
+if (unknown.length) throw new Error(`stations.skills.proof names skills not in skills[]: ${unknown.join(', ')}`);
+
+// a skill listed in two groups is written once, in the first
+const seen = new Set<string>();
+const groups = p.skills.map((g) => ({ name: g.group, items: g.items.filter((s) => !seen.has(s) && seen.add(s)) }));
+
+// hand-drawn marks: each one a little different, fixed per build
+const rand = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1 + 1) % 1;
+const line = (i: number) => {
+  const y = () => (4 + rand(i++) * 2.2).toFixed(2);
+  return `M1,${y()} C30,${y()} 62,${y()} 99,${(3 + rand(i++) * 2.5).toFixed(2)}`;
+};
+const tick = (i: number) => `M1,${(5 + rand(i) * 1.2).toFixed(1)} L3.8,8.6 L9.6,${(0.6 + rand(i + 1)).toFixed(1)}`;
+let n = 0;
+---
+<Station id="skills" no={2} of={5} label={p.stations.skills.label} paper="pad">
+  <h2 class="sk-title">{p.stations.skills.label}</h2>
+  <div class="leaves">
+    <button type="button" class="page" data-page aria-label={ui.page}>
+      <span data-page-number></span>
+      <svg width="21" height="14" viewBox="0 0 21 14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <div class="sk-groups" data-pencil tabindex="0" role="group" aria-label={ui.skillsHelp}>
+    {groups.map((g,i) => (
+      <section class="sk-group" data-leaf={Math.floor(i/2)}>
+        <h3>{g.name}</h3>
+        <ul>
+          {g.items.map((s) => {
+            const where = proof[s];
+            const i = ++n * 7;
+            return where ? (
+              <li class="sk is-proven" data-proof={`${s} · ${ui.proof} ${where.join(', ')}`}>
+                <span class="sk-word">{s}</span>
+                <svg class="sk-tick" viewBox="0 0 11 10" aria-hidden="true"><path d={tick(i)} /></svg>
+                <svg class="sk-line" viewBox="0 0 100 9" preserveAspectRatio="none" aria-hidden="true"><path d={line(i)} pathLength="1" /></svg>
+                <span class="sr-only">, {ui.proof} {where.join(', ')}</span>
+              </li>
+            ) : <li class="sk"><span class="sk-word">{s}</span></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p class="sk-proof" role="status" aria-atomic="true">
+    <svg class="sk-tick" viewBox="0 0 11 10"><path d={tick(3)} /></svg>
+    <span data-proof-line data-key={key} data-touch={p.stations.skills.touch} data-point={p.stations.skills.point}>{key}</span>
+  </p>
+</Station>
+
+<style>
+  .sk-title { margin: 0.55rem 0 0; font: 400 2.35rem/1 'Instrument Serif', Georgia, serif; letter-spacing: -0.01em; }
+  .sk-groups { margin-top: 0.7rem; display: grid; gap: 0.65rem; border-radius: 2px; outline-offset: 0.4rem; }
+  .sk-group h3 { margin: 0 0 0.15rem; font: 600 0.75rem/1.3 var(--ui); color: var(--pencil); }
+  .sk-group ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.05rem 0.85rem; }
+
+  .sk { position: relative; display: inline-flex; align-items: baseline; gap: 0.15rem; line-height: 1.45; }
+  .is-proven { cursor: pointer; }
+  .sk:not(.is-proven) .sk-word { color:var(--pencil); } /* the ticked ones carry the sheet */
+  /* the tick and the underline are pencil, not ink */
+  .sk-tick { width: 0.6rem; height: 0.55rem; flex: none; overflow: visible; }
+  .sk-tick path, .sk-line path { fill: none; stroke: var(--graphite); stroke-linecap: round; stroke-linejoin: round; }
+  .sk-tick path { stroke-width: 1.2; }
+  .sk-line { position: absolute; left: -0.1rem; right: 0.55rem; bottom: -0.2rem; height: 0.5rem; width: calc(100% - 0.45rem); overflow: visible; pointer-events: none; }
+  .sk-line path { stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .sk-tick, .sk-line { -webkit-mask-image: var(--grain); mask-image: var(--grain); }
+  /* the one being looked at is drawn in; ones looked at before stay, fainter, like a page marked up while reading */
+  .is-marked .sk-line path { stroke-dashoffset: 0; opacity: 0.4; transition: opacity 0.6s; }
+  .is-marking .sk-line path { stroke-dashoffset: 0; opacity: 0.9; transition: stroke-dashoffset 0.32s cubic-bezier(0.3, 0.7, 0.4, 1), opacity 0.1s; }
+
+  .sk-proof {
+    display: flex; align-items: baseline; gap: 0.35rem; min-height: 2.5em; /* room for a two-line proof, so the card never resizes */
+    margin: 1rem 0 0; padding-top: 0.6rem; border-top: 1px dashed rgb(70 120 95 / 0.35);
+    font: italic 400 1.15rem/1.25 'Instrument Serif', Georgia, serif; color: #4a453c; text-shadow: 0 0 0.5px rgb(74 69 60 / 0.5);
+  }
+  .sk-proof .sk-tick { width: 0.7rem; height: 0.65rem; }
+  [data-proof-line] { transition: opacity 0.18s; }
+  [data-proof-line].is-swapping { opacity: 0; }
+
+  /* on a wide screen the sheet is wider, so its groups wrap into fewer lines and it stays short enough for a laptop */
+  @media (min-width: 64rem) { :global(article.station[data-station='skills']) { width: min(32rem, 41vw); } }
+  /* a phone has the horse to fit above the sheet as well: set it tighter */
+  @media (max-width: 40rem) {
+    .sk-title { margin-top: 0.4rem; font-size: 1.6rem; }
+    .sk-groups { margin-top: 0.45rem; gap: 0.4rem; }
+    .sk-group h3 { margin: 0; }
+    .sk-group ul { gap: 0 0.65rem; }
+    .sk { line-height: 1.38; }
+    .sk-proof { margin-top: 0.6rem; padding-top: 0.4rem; font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-marking .sk-line path { transition: none; }
+  }
+
+  .leaves {display:none}
+  .sk-group h3 { color:#375749; font-size:.82rem; margin-bottom:.15rem; }
+  .sk-group + .sk-group { padding-top:.15rem; }
+  .sk {min-height:1.5rem; line-height:1.5rem}
+  .sk.is-marking {color:#1d4735}
+  .sk-proof {font:500 .93rem/1.36 var(--ui);color:#294337;min-height:3.4em; margin-top:.75rem;}
+  .sk-proof svg {flex:none}
+  @media(max-width:62rem),(max-height:46rem){
+    .leaves { display:flex; justify-content:flex-end; height:0; position:relative; }
+    .page {display:flex;align-items:center;gap:.7rem; min-height:44px; transform:translateY(-2.1rem); padding:0 .25rem; font-size:.9rem; font-variant-numeric:tabular-nums;color:#254537; }
+    .sk-title {font-size:2.2rem; margin-top:.8rem;}
+    .sk-groups {gap:.8rem; min-height:16rem; align-content:start; margin-top:.9rem;}
+    .sk-group ul {gap:0 .875rem;}
+    .sk {line-height:1.9rem; min-height:1.9rem;}
+    .sk-line {bottom:.02rem;}
+    .sk-group h3 {font-size:.9rem; margin-bottom:.25rem}
+    .sk-proof {font-size:.88rem;}
+  }
+</style>

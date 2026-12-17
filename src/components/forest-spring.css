@@ -1,0 +1,103 @@
+.scene.spring {
+  aspect-ratio: 3 / 1;
+  image-rendering: auto;
+  mask: url(/scenes/spring-edge.png) center / 100% 100% no-repeat;
+}
+.spring picture,
+.spring img,
+.spring canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.spring .moonlight {
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+:root[data-theme="dark"] .spring .moonlight {
+  opacity: 1;
+}
+.spring-leaves {
+  inset: 0;
+}
+.spring-falls {
+  inset: 10% 65% 25% 13%;
+}
+.spring-light {
+  inset: 0 37% 39% 39%;
+}
+.spring-pool {
+  inset: auto 35% 0 11%;
+  height: max(25%, 40px);
+}
+.spring-fox {
+  inset: 40% 16% 22% 70%;
+}
+.spring-butterfly {
+  width: max(6%, 40px);
+  aspect-ratio: 1;
+  top: 44%;
+  right: 29.8%;
+  transform: translateY(-50%);
+}
+.spring-flowers {
+  inset: 56% 1% 2% 84%;
+}
+.spring
+  :is(
+    .spring-fox,
+    .spring-butterfly,
+    .spring-light,
+    .spring-falls,
+    .spring-flowers
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    var(--tint, #fcf6b94d),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.spring-fox {
+  --tint: #ffba531f;
+}
+.spring-butterfly {
+  --tint: #72dfff54;
+}
+.spring-falls {
+  --tint: #e1faff44;
+}
+:root[data-theme="dark"] .spring-light {
+  --tint: #c1eaff4d;
+}
+@media (hover: hover) {
+  .spring button:hover::before {
+    opacity: 1;
+  }
+}
+.spring button:focus-visible {
+  outline: 2px dashed white;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 5px #101c3655;
+}
+.spring .spring-leaves:focus-visible {
+  inset: 8% 6%;
+}
+@media (max-width: 530px) {
+  .scene.spring {
+    width: 110%;
+    margin-left: -5%;
+  }
+  .spring .spring-flowers {
+    right: 5%;
+  }
+  .spring .spring-butterfly {
+    right: 29.2%;
+  }
+}

@@ -1,0 +1,1 @@
+var e=new Map;function t(t){let n=e.get(t);if(n)return n;let r=fetch(`/models/`+t+`.glb`).then(e=>{if(!e.ok)throw Error(`Unable to load `+t);return e.arrayBuffer()}).catch(n=>{throw e.delete(t),n});return e.set(t,r),r}export{t};

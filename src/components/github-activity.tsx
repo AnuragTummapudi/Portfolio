@@ -1,76 +1,67 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useTheme } from "next-themes";
-import type { Activity } from "react-github-calendar";
-import { githubUsername } from "@/data/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { useNight } from "@/components/preferences";
+import { github, githubUsername } from "@/data/portfolio";
 
-const calendarTheme = {
-  light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-  dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-};
-
-const GitHubCalendar = dynamic(
-  () => import("react-github-calendar").then((module) => module.GitHubCalendar),
-  {
-    ssr: false,
-    loading: CalendarSkeleton,
-  },
+const Calendar = dynamic(
+  () => import("react-github-calendar").then((m) => m.GitHubCalendar),
+  { ssr: false },
 );
 
 export function GithubActivity() {
-  const { resolvedTheme } = useTheme();
-  const colorScheme = resolvedTheme === "light" ? "light" : "dark";
-
-  return (
-    <div className="heatmap-scroll overflow-x-auto pb-2">
-      <GitHubCalendar
-        username={githubUsername}
-        colorScheme={colorScheme}
-        theme={calendarTheme}
-        transformData={emphasizeContributionLevels}
-        blockSize={11}
-        blockMargin={4}
-        blockRadius={3}
-        fontSize={11}
-        labels={{
-          totalCount: "{{count}} contributions in the last year",
-          legend: {
-            less: "Less",
-            more: "More",
-          },
-        }}
-        errorMessage="GitHub contributions are temporarily unavailable."
-      />
-    </div>
-  );
-}
-
-function emphasizeContributionLevels(data: Activity[]) {
-  return data.map((activity) => {
-    if (activity.count === 0) {
-      return activity;
-    }
-
-    return {
-      ...activity,
-      level: Math.max(activity.level, 2) as Activity["level"],
+  const night = useNight();
+  const area = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = area.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(el);
+    const updates = new ResizeObserver(() => {
+      el.scrollLeft = el.scrollWidth;
+    });
+    updates.observe(el.firstElementChild!);
+    return () => {
+      observer.disconnect();
+      updates.disconnect();
     };
-  });
-}
-
-function CalendarSkeleton() {
+  }, []);
   return (
-    <div className="min-w-[720px] space-y-3" aria-label="Loading GitHub calendar">
-      <div className="h-4 w-48 rounded-full bg-accent" />
-      <div className="grid grid-flow-col grid-rows-7 gap-1">
-        {Array.from({ length: 53 * 7 }).map((_, index) => (
-          <span
-            key={index}
-            className="size-3 animate-pulse rounded-[3px] border border-edge/50 bg-accent"
-          />
-        ))}
+    <section className="column block" id="github-activity">
+      <h2>
+        <a href={github}>
+          GitHub activity <ArrowUpRight size={19} />
+        </a>
+      </h2>
+      <div className="activity" ref={area}>
+        <div>
+          {visible && (
+            <Calendar
+              username={githubUsername}
+              colorScheme={night ? "dark" : "light"}
+              blockSize={9}
+              blockMargin={3}
+              blockRadius={2}
+              fontSize={13}
+              theme={{
+                light: ["#eeefea", "#c3e2b4", "#89bf82", "#48915a", "#215d46"],
+                dark: ["#233243", "#21554e", "#34866c", "#65bc88", "#b8e7a2"],
+              }}
+              errorMessage="See my latest contributions on GitHub."
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

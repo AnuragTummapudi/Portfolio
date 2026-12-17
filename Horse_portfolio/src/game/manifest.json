@@ -1,0 +1,32 @@
+{
+  "bytes": 1273004,
+  "rider": 2758048,
+  "horse": 479340,
+  "files": [
+    {
+      "name": "venue.glb",
+      "bytes": 287752,
+      "sha256": "89f94bbc3a110654e4789c9291ff808290492bb7bb73dab3ad78c21aa688a379"
+    },
+    {
+      "name": "venue-ground.webp",
+      "bytes": 326762,
+      "sha256": "6ecc7b65ac4cabe991e75157759fe7443e034481c683dd34c828ecefd5ed9d2d"
+    },
+    {
+      "name": "helmet.glb",
+      "bytes": 41860,
+      "sha256": "5d1f699dafcc10b9fee686c9400d1883bc9c536111abacad3abe5877d49aec91"
+    },
+    {
+      "name": "audio/stands.mp3",
+      "bytes": 469935,
+      "sha256": "f99279e77118846198a357b0d86c21d94e15e0e37355b3e2885aa33bc1bb1eac"
+    },
+    {
+      "name": "audio/tack.mp3",
+      "bytes": 146695,
+      "sha256": "74314988f18a46ed893c5660263d7e595596e732ad5f620223d3ebecdbd5e678"
+    }
+  ]
+}
