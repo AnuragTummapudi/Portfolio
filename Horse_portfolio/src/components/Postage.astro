@@ -1,0 +1,45 @@
+---
+// A tiny landscape print with a perforated edge and a postal cancellation.
+const firs = Array.from({length: 35}, (_,i) => {
+  const x = i * 2.4;
+  return { x, y: 63 + Math.sin(i*.24)*6, height: 3 + 8 * (i*37%17)/17 };
+});
+---
+<svg aria-hidden="true" viewBox="0 0 138 114" fill="none">
+  <defs>
+    <mask id="stamp-edge">
+      <rect x="42" y="3" width="90" height="108" fill="white"/>
+      {Array.from({length:15},(_,i) => <path d={`M${45+i*6} 3h.01M${45+i*6} 111h.01`} stroke="black" stroke-width="3.5" stroke-linecap="round"/>)}
+      {Array.from({length:18},(_,i) => <path d={`M42 ${6+i*6}h.01M132 ${6+i*6}h.01`} stroke="black" stroke-width="3.5" stroke-linecap="round"/>)}
+    </mask>
+    <clipPath id="valley"><rect width="78" height="96"/></clipPath>
+    <path id="fir" d="M0 0 -1.1-17 -6-15 -3-20 -8-19 -4-23 -6-23 -2-29 -4-28 0-41 3-30 2-31 5-24 3-25 7-20 4-21 9-15 1-17 1 0Z"/>
+  </defs>
+  <g mask="url(#stamp-edge)">
+    <rect x="42" y="3" width="90" height="108" fill="#fffef5"/>
+    <g transform="translate(48 9)" clip-path="url(#valley)">
+      <path fill="#b8d2ca" d="M0 0h78v96H0z"/>
+      <circle cx="52" cy="22" r="12" fill="#cf633f"/>
+      <path stroke="#fff6ce" stroke-width="1.3" d="M4 13h27m-19-3h9m36 13h24m-12-3h11M0 30h12"/>
+      <path fill="#608a83" d="M0 42 12 29 21 35 35 18 40 28 45 26 55 40 71 23 81 39V62H0Z"/>
+      <path fill="#fff9e3" d="M10 31 12 29 21 35 35 18 40 28 45 26 53 38 43 31 40 34 35 25 33 35 31 30 20 41 15 32ZM55 40 71 23 81 39 71 30 66 38 66 33Z"/>
+      <path fill="#356359" d="M0 37 19 48 41 36 56 49 79 31V69H0Z"/>
+      <path fill="#88a38b" d="M0 52Q22 45 40 55T80 51V95H0Z"/>
+      {firs.map(({x,y,height}) => <use href="#fir" transform={`translate(${x} ${y}) scale(${height/41})`} fill="#28554d" />)}
+      <path fill="#d1bd77" d="M-1 59Q32 71 80 55V96H0Z"/>
+      <path fill="#fff5d2" d="M51 60Q20 65 49 69T31 80Q9 83 25 99H49Q18 86 47 81T52 68Q29 65 51 60"/>
+      <g fill="#193f37">
+        <path d="M0 64Q28 68 18 96H0ZM78 65Q62 73 46 96H78Z"/>
+        <use href="#fir" transform="translate(9 97) scale(1.55)"/><use href="#fir" transform="translate(19 91) scale(.86)"/>
+        <use href="#fir" transform="translate(73 99) scale(1.45)"/><use href="#fir" transform="translate(60 99) scale(.8)"/>
+      </g>
+      <path stroke="#183f36" stroke-width="2.5" d="M0 0h78v96H0Z"/>
+    </g>
+  </g>
+  <g stroke="#1a3935" opacity=".56" stroke-width="1.35">
+    {[0,6,12,18].map(y=><path d={`M3 ${65+y}c24-14 36 13 68-2`}/>)}
+  </g>
+</svg>
+<style>
+  svg { width:100%; display:block; filter:drop-shadow(0 1px 1px #472f1540); }
+</style>

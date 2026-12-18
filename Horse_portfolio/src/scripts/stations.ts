@@ -5,9 +5,9 @@
 export const STATIONS = [
   { id: 'about', x: 16, sheet: [0.34, 0.46], paper: 0xe9dfca, pin: 0xb9a06a, brass: true },
   { id: 'skills', x: 36, sheet: [0.3, 0.46], paper: 0xe3e8d6, pin: 0xc23b2c, brass: false },
-  { id: 'projects', x: 56, sheet: [0.36, 0.22], paper: 0xf4f2ea, pin: 0xc4c9ce, brass: true }, // index cards; the 'pin' is the steel ring
-  { id: 'experience', x: 76, sheet: [0.3, 0.44], paper: 0xebdfc1, pin: 0x55514b, brass: true }, // a time card on an iron nail
-  { id: 'contact', x: 96, sheet: [0.32, 0.46], paper: 0xf2e288, pin: 0xe6dcc2, brass: false }, // a photocopied flyer; the 'pin' is masking tape
+  { id: 'projects', x: 56, sheet: [0.36, 0.29], paper: 0xf7f7ed, pin: 0xb9a06a, brass: true },
+  { id: 'experience', x: 76, sheet: [0.36, 0.32], paper: 0xf8f3e5, pin: 0xb9a06a, brass: true },
+  { id: 'contact', x: 96, sheet: [0.36, 0.24], paper: 0xf9f5e8, pin: 0xb9a06a, brass: true },
 ] as const;
 export const STOP_BEFORE = 2.6; // the horse halts this far short of the post, so it stands in front of him
 const END = STATIONS.at(-1)!.x - STOP_BEFORE; // the ride ends at the last post, with its card open

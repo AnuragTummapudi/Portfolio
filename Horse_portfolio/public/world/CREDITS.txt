@@ -12,3 +12,5 @@ alpine/relief.bin, alpine/surface.webp, alpine/schist.webp
 Original procedural elevation grid, local surface lighting atlas and fractured rock texture.
 Generated in this repository with node scripts/bake-range.mjs. No scans, photographs,
 external elevation data or reference-image pixels were used for these files.
+
+Contact postcard • LinkedIn and GitHub brand icons by Fonticons, Inc., Font Awesome Free 6 via react-icons. Original SVG paths. https://fontawesome.com/license/free • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

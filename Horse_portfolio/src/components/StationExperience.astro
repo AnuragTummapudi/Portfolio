@@ -1,145 +1,69 @@
 ---
 import { portfolio as p } from '../content';
-const ui = p.controls;
 import Station from './Station.astro';
-const { experience, person } = p;
-const { hint, current } = p.stations.experience;
-// "Jun 2025 – Nov 2025" → the clock's IN and OUT imprints; a job that has not ended has no OUT
-const ends = (period: string) => {
-  const [start, end = ''] = period.split(/\s*[–—-]\s*/);
-  return { start: start.toUpperCase(), end: /present|now/i.test(end) ? '' : end.toUpperCase() };
-};
+const { experience } = p;
+const copy = p.stations.experience;
 ---
-<Station id="experience" no={4} of={5} label={p.stations.experience.label} paper="timecard">
-  <header class="tc-head">
-    <h2>{p.stations.experience.label}</h2>
-    <p class="tc-name"><span class="tc-print">{ui.name}</span> <span class="tc-pencil">{person.name}</span></p>
-  </header>
-  <fieldset class="tc-rows" data-timecard>
-    <legend class="sr-only">{ui.pickJob}</legend>
-    <div class="tc-cols tc-print" aria-hidden="true"><span>{ui.clockIn}<span class="tc-narrow"> / {ui.clockOut}</span></span><span class="tc-wide">{ui.clockOut}</span><span>{ui.employer}</span><span>{ui.read}</span></div>
-    {experience.map((job, i) => {
-      const { start, end } = ends(job.period);
-      return (
-        <label class="tc-row">
-          <input class="sr-only" type="radio" name="tc-job" value={i} data-company={job.company} checked={i === 0} aria-label={`${job.company}, ${job.title}, ${job.period}`} />
-          <span class="tc-clock" aria-hidden="true">{start}</span>
-          {end ? <span class="tc-clock" aria-hidden="true">{end}</span> : <span class="tc-pencil tc-open" aria-hidden="true">{current}</span>}
-          <span class="tc-job" aria-hidden="true"><b>{job.company}</b><small>{job.title}<span class="tc-nowrap"> · {job.place}</span></small></span>
-          <span class="tc-clock tc-read" data-read aria-hidden="true"></span>
-        </label>
-      );
-    })}
+<Station id="experience" no={4} of={5} label={copy.label} paper="journal">
+  <h2>{copy.label}</h2>
+  <fieldset data-employers>
+    <legend class="sr-only">{copy.choose}</legend>
+    {experience.map((job, i) => (
+      <label>
+        <input class="sr-only" type="radio" name="employer" checked={i === 0} value={i} aria-controls={`job-${i}`} />
+        <span data-label={job.company}>{job.company}</span>
+      </label>
+    ))}
   </fieldset>
-  <section class="tc-remarks">
-    <div class="tc-remarks-head">
-      <h3 class="tc-print">{ui.remarks} <span class="tc-pencil tc-for" data-remarks-for aria-live="polite">{experience[0].company}</span></h3>
-      <p class="tc-hint tc-print" data-hint>{hint}</p>
-    </div>
-    <div class="tc-lines">
-      {experience.map((job, i) => (
-        <ul data-job={i} hidden={i !== 0} aria-label={`${job.company}: ${job.title}`}>
-          {job.points.map((pt) => <li>{pt}</li>)}
-        </ul>
-      ))}
-    </div>
-    <button type="button" class="full-job" data-full-job>{ui.allDetails}</button>
-  </section>
+  <div class="roles" aria-live="polite" aria-atomic="true">
+    {experience.map((job, i) => (
+      <section id={`job-${i}`} hidden={i !== 0}>
+        <h3>{job.title}</h3>
+        <p>{job.period} <span>· {job.place}</span></p>
+        <ul>{job.points.map(point => <li>{point}</li>)}</ul>
+      </section>
+    ))}
+  </div>
 </Station>
-
 <style>
-  /* printed in rust ink when the card was made; the clock adds violet ribbon ink; he wrote in pencil */
-  :global(article.station[data-station='experience']) { --print: #8a3f2a; --ribbon: #4a3b82; }
-  @media (min-width: 64rem) { :global(article.station[data-station='experience']) { width: min(31rem, 41vw); } }
-  .tc-print { color: var(--print); font: 600 0.6875rem/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; }
-  .tc-pencil { font: italic 400 1.02rem/1.1 'Instrument Serif', Georgia, serif; color: var(--graphite); -webkit-mask-image: var(--grain); mask-image: var(--grain); }
-  /* a time clock's imprint: slightly fuzzy ribbon ink, never quite square to the card */
-  .tc-clock { font: 500 0.75rem/1 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ribbon); letter-spacing: 0.02em; text-shadow: 0 0 0.6px currentColor; -webkit-mask-image: var(--grain); mask-image: var(--grain); transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, -0.6deg)); }
-
-  .tc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 0.35rem; padding-bottom: 0.45rem; border-bottom: 1.5px solid color-mix(in srgb, var(--print) 70%, transparent); }
-  .tc-head h2 { margin: 0; font: 400 2.1rem/1 'Instrument Serif', Georgia, serif; color: var(--print); }
-  .tc-name { margin: 0; display: flex; align-items: baseline; gap: 0.4rem; }
-  .tc-name .tc-pencil { padding: 0 0.2rem 0.05rem; border-bottom: 1px solid color-mix(in srgb, var(--print) 45%, transparent); }
-
-  .tc-rows { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .tc-cols, .tc-row { display: grid; grid-template-columns: 4.9rem 4.9rem 1fr 3.1rem; column-gap: 0.6rem; align-items: center; }
-  .tc-cols { padding: 0.5rem 0 0.35rem; border-bottom: 1px solid color-mix(in srgb, var(--print) 45%, transparent); }
-  .tc-cols span:last-child { text-align: center; }
-  .tc-row { position: relative; min-height: 2.75rem; padding: 0.35rem 0.35rem; margin-inline: -0.35rem; border-bottom: 1px solid color-mix(in srgb, var(--print) 30%, transparent); cursor: pointer; transition: background-color 0.15s; }
-  .tc-row:hover { background: rgb(80 50 20 / 0.04); }
-  .tc-row:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 2px; }
-  /* he marked the row he is reading with a pencil arrow in the margin, sized to stay on the card */
-  .tc-row::before { content: '→' / ''; position: absolute; left: -0.95rem; top: 50%; translate: 0 -50%; font: italic 400 1.15rem/1 'Instrument Serif', Georgia, serif; color: #3c372f; opacity: 0; transition: opacity 0.15s; -webkit-mask-image: var(--grain); mask-image: var(--grain); }
-  .tc-row:has(:checked)::before { opacity: 1; }
-  .tc-open { font-size: 0.92rem; line-height: 1.05; }
-  .tc-job { display: grid; gap: 0.15rem; min-width: 0; }
-  .tc-job b { font-weight: 600; }
-  .tc-job small { color: var(--pencil); font-size: 0.75rem; line-height: 1.3; }
-  .tc-row:not(:has(:checked)) .tc-job { color:var(--ink); }
-  /* the reader's own time, printed by the clock the first time they read the row */
-  .tc-read { justify-self: center; opacity: 0; }
-  .tc-read.is-printed { opacity: 1; animation: print 0.18s steps(3, end) both; }
-  @keyframes print { from { opacity: 0; filter: blur(1px); } }
-
-  .tc-remarks { margin-top: 0.75rem; }
-  .tc-remarks h3 { margin: 0; display: flex; align-items: baseline; gap: 0.5rem; }
-  .tc-for { text-transform: none; letter-spacing: 0; padding-right: 0.2rem; } /* the italic overhang stays inside its grain mask */
-  .tc-remarks { --line: 1.25rem; }
-  .tc-remarks ul { margin: 0; padding: 0; list-style: none; display: grid; font-size: 0.9rem; line-height: var(--line); }
-  /* every job's remarks share one space, sized by the longest, so the card never changes size as rows are picked */
-  .tc-remarks { display: grid; }
-  .tc-remarks-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
-  .tc-lines { display: grid; background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), color-mix(in srgb, var(--print) 20%, transparent) calc(var(--line) - 1px) var(--line)); }
-  .tc-remarks ul { grid-area: 1 / 1; }
-  .tc-remarks ul[hidden] { display: grid; visibility: hidden; }
-  .tc-remarks li { position: relative; padding-left: 0.9rem; text-wrap: pretty; }
-  .tc-remarks li::before { content: '–' / ''; position: absolute; left: 0; color: var(--pencil); }
-  .tc-remarks ul:not([hidden]) { animation: remarks 0.25s var(--ease-out) both; }
-  @keyframes remarks { from { opacity: 0; transform: translateY(2px); } }
-  .tc-hint { margin: 0; letter-spacing: 0.05em; transition: opacity 0.3s, visibility 0.3s; }
-  .tc-hint.is-done { opacity: 0; visibility: hidden; }
-  .tc-nowrap { white-space: nowrap; }
-  .tc-narrow { display: none; }
-
-  @media (max-width: 40rem) {
-    /* a phone is too narrow for four columns: OUT goes under IN, so the employer keeps room for its line */
-    .tc-cols, .tc-row { grid-template-columns: 4.6rem 1fr 2.7rem; column-gap: 0.5rem; }
-    .tc-row { grid-template-rows: auto auto; row-gap: 0.25rem; min-height: 0; padding: 0.45rem 0; }
-    .tc-row > .tc-job { grid-column: 2; grid-row: 1 / 3; }
-    .tc-row > .tc-read { grid-column: 3; grid-row: 1 / 3; }
-    .tc-row > :nth-child(2) { grid-column: 1; grid-row: 1; }
-    .tc-row > :nth-child(3) { grid-column: 1; grid-row: 2; }
-    .tc-wide { display: none; }
-    .tc-row::before { left: -0.75rem; font-size: 0.8rem; } /* the margin is narrower: keep the arrow on the card */
-    .tc-narrow { display: inline; }
-    .tc-remarks { --line: 1.15rem; }
-    .tc-remarks ul { font-size: 0.78rem; }
-    .tc-clock { font-size: 0.6875rem; }
-    .tc-head h2 { font-size: 1.78rem; }
-    .tc-pencil { font-size: 0.95rem; }
-    .tc-open { font-size: 0.85rem; }
+  /* Share one grid cell so selecting a role never shifts the trail or camera. */
+  .roles { display:grid; }
+  section { grid-area:1/1; }
+  section[hidden] { display:block !important; visibility:hidden; }
+  fieldset { display:flex; align-items:center; justify-content:space-between; position:relative; margin:.88rem 0 1.1rem; padding:0; border:0; }
+  fieldset::before { content:''; position:absolute; inset:auto 1.3rem 9px 2.5rem; height:1px; background:#989e8b; }
+  label { position:relative; min-width:44px; display:grid; justify-items:center; gap:.48rem; align-content:center; min-height:48px; cursor:pointer; font-size:.94rem; color:var(--muted); }
+  label::after { content:''; width:10px; height:10px; background:var(--page); border:1.5px solid #7c887a; border-radius:50%; box-shadow:0 0 0 3px var(--page); }
+  label:has(:checked), label:hover { color:var(--accent); }
+  label span { display:grid; justify-items:center; }
+  label span::after { content:attr(data-label); height:0; visibility:hidden; font-weight:680; }
+  label:has(:checked) { font-weight:680; }
+  label:has(:checked)::after { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 2px var(--page), 0 0 0 3px var(--accent); }
+  label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+  h3 { margin:0; font-size:1.17rem; line-height:1.24; letter-spacing:-.02em; font-weight:640; }
+  p { margin:.26rem 0 0; color:var(--muted); font-size:.9em; font-variant-numeric:tabular-nums; }
+  p span { white-space:nowrap; }
+  ul { margin:.92rem 0 .28rem; padding:0; list-style:none; }
+  li { position:relative; padding-left:1.05rem; text-wrap:pretty; }
+  li::before { content:''; position:absolute; top:.72em; left:0; width:.48rem; height:1px; background:var(--accent); }
+  li+li { margin-top:.52rem; }
+  @media (max-width:42rem) {
+    fieldset { margin-block:.75rem .95rem; }
+    h3 { font-size:1.07rem; }
+    label { font-size:.9rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .tc-read.is-printed, .tc-remarks ul:not([hidden]) { animation: none; }
+  @media (max-height:660px) and (max-width:42rem) {
+    fieldset { margin-block:.28rem .65rem; }
+    ul { margin-top:.6rem; }
+    li { padding-left:.78rem; }
+    li+li { margin-top:.34rem; }
+    h3 { font-size:1rem; }
+    p { margin-top:.18rem; }
   }
-
-  .tc-rows {margin-top:.4rem}
-  .tc-job b {font-size:.97rem}
-  .tc-row:has(:checked) {background-color:rgb(112 56 10 / .07)}
-  .tc-job small {color:#463e30; font-size:.81rem;}
-  .tc-clock {color:#392c70; font-weight:560;}
-  .tc-remarks {--line:1.35rem}
-  .tc-remarks ul[hidden] {display:grid!important; visibility:hidden}
-  .tc-hint {font-size:.73rem; letter-spacing:0; text-transform:none;}
-  .full-job {display:none;}
-  @media(max-width:62rem),(max-height:46rem){
-    .tc-remarks ul {font-size:.9rem;}
-    .tc-remarks li:not(:first-child) { display:none; }
-    .full-job {justify-self:start;display:block; font-weight:630; font-size:.85rem; min-height:44px; text-decoration:underline; text-underline-offset:.22rem; color:var(--print); }
-    :global(article.station[data-station='experience']) {padding-bottom:.2rem}
-    .tc-remarks {--line:1.28rem;}
-    .tc-job small {line-height:1.35;}
-    .tc-clock {font-size:.73rem}
-    .tc-name .tc-print {display:none}
+  @media (prefers-reduced-motion:no-preference) {
+    section:not([hidden]) { animation:show-job .22s var(--ease-out); }
+    @keyframes show-job { from { opacity:0; translate:0 4px; } }
+    label::after { transition:background-color .18s, box-shadow .18s; }
+    label:not(:has(:checked)):hover::after { border-color:var(--accent); background-color:#aac0aa; }
   }
 </style>

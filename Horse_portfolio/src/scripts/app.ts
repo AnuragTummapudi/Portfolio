@@ -49,7 +49,6 @@ qualityBtn.addEventListener("click", () => {
 const resumed = scrollY > 0;
 watchCheckpoints();
 const lenis = initScroll(reducedMotion);
-const sheet = initReader();
 initJourney();
 const skip = $<HTMLButtonElement>("[data-skip]");
 const canvas = $<HTMLCanvasElement>("[data-actor]");
@@ -109,7 +108,7 @@ motion.addEventListener("change", () => {
 addEventListener(
   "wheel",
   (e) => {
-    if (e.deltaY && !sheet.matches(":popover-open")) bypass();
+    if (e.deltaY) bypass();
   },
   { passive: true },
 );
@@ -121,7 +120,7 @@ function fallback(error: unknown) {
   // The text-only reader has no audio controls.
   stopAudio();
   lenis.start();
-  if (!sheet.matches(":popover-open")) sheet.showPopover();
+  initReader();
 }
 canvas.addEventListener("webglcontextlost", fallback);
 async function boot() {
@@ -129,13 +128,7 @@ async function boot() {
   const actor = await createActor(canvas, () => quality);
   if (failed) return;
   const { render } = actor;
-  const race = raceEntry(actor, lenis, sheet);
-  const print = document.querySelector<HTMLImageElement>(
-    "[data-selvedge-print]",
-  );
-  if (canvas.dataset.rider === "selvedge" && print?.dataset.selvedgePrint) {
-    print.src = print.dataset.selvedgePrint;
-  }
+  const race = raceEntry(actor, lenis);
   ScrollTrigger.create({
     trigger: '[data-scene="ride"]',
     start: "top top",

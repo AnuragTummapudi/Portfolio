@@ -96,9 +96,9 @@
       "period": "Jun 2026 – Present",
       "place": "Remote",
       "points": [
-        "Built IELTS Top and OET Pulse end to end: LLM answer scoring with rubric prompts and structured JSON outputs (band scores and feedback) served from a Python backend.",
-        "Grounded feedback with RAG over rubrics and sample answers, and built an eval set comparing model scores against reference bands to tune prompts for consistency.",
-        "Designed the PostgreSQL schema for users, attempts and scores; shipped with Docker and cloud deploys, Razorpay payments and Flutter apps for Android and iOS."
+        "Built IELTS Top and OET Pulse, from the Python scoring service to the Flutter apps.",
+        "Grounded LLM feedback in rubrics and sample answers. Checked scores against reference bands.",
+        "Designed the PostgreSQL schema, integrated Razorpay and deployed with Docker."
       ]
     },
     {
@@ -107,9 +107,9 @@
       "period": "Jul 2025 – Dec 2025",
       "place": "Remote / Hybrid",
       "points": [
-        "Built conversational voice agents with LLM tool calling and session memory, integrating speech-to-text, orchestration and text-to-speech in LiveKit.",
-        "Cut speech-response latency by 67%, from 600 ms to 200 ms, by optimising streaming handoffs, response chunking and STT/TTS bottlenecks.",
-        "Built dashboards (React, Node.js, MongoDB) to monitor conversations, tool calls and agent behaviour, used to review and improve LLM output quality."
+        "Built LiveKit voice agents with tool calling and session memory.",
+        "Cut speech latency by 67%, from 600 ms to 200 ms, by tuning streaming and speech processing.",
+        "Built dashboards in React, Node.js and MongoDB to review conversations and tool calls."
       ]
     },
     {
@@ -118,7 +118,9 @@
       "period": "Jun 2025 – Nov 2025",
       "place": "Remote",
       "points": [
-        "Built HarSewa.in, a government-scheme discovery platform (React, Node.js, MongoDB), owning the REST APIs, data models and search over scheme content."
+        "Built HarSewa.in to help people discover government schemes.",
+        "Designed the REST APIs and data models for scheme information.",
+        "Implemented search across scheme listings with React, Node.js and MongoDB."
       ]
     }
   ],
@@ -133,8 +135,8 @@
         "PostgreSQL",
         "Flutter"
       ],
-      "summary": "Exam-prep products that score written answers with an LLM against official rubrics and return band scores with grounded feedback.",
-      "highlight": "Eval set against reference bands to keep scoring consistent"
+      "summary": "Students get band scores and feedback on their writing based on official exam rubrics.",
+      "highlight": "Evaluated AI scores against reference bands."
     },
     {
       "name": "NMMS Academy",
@@ -145,8 +147,8 @@
         "Embeddings",
         "LLMs"
       ],
-      "summary": "End-to-end NMMS scholarship exam prep platform with question banks, mock tests, progress tracking, a weak-topic recommender and embedding-based semantic search.",
-      "highlight": "Used by thousands of students"
+      "summary": "Mock scholarship exams with semantic search and practice tailored to weak topics.",
+      "highlight": "Used by thousands of students."
     },
     {
       "name": "IPLAuction.fun",
@@ -158,7 +160,7 @@
         "Redis",
         "WebSockets"
       ],
-      "summary": "Real-time IPL auction platform with live bidding, player pools, team budgets and Redis-backed state for concurrent auction sessions.",
+      "summary": "Teams bid on players in real time while Redis keeps their budgets and player pools in sync.",
       "highlight": "15K+ users"
     },
     {
@@ -171,8 +173,8 @@
         "Apple Speech",
         "XCTest"
       ],
-      "summary": "macOS dictation app that routes between Whisper and Apple Speech, inserts text into the active app with global shortcuts, and formats per application.",
-      "highlight": "XCTest coverage for formatting and technical identifiers"
+      "summary": "Dictate into the active Mac app with Whisper or Apple Speech.",
+      "highlight": "Tested app-specific formatting with XCTest."
     }
   ],
   "achievements": [
@@ -186,7 +188,6 @@
     "backToPortfolio": "Back to simple portfolio",
     "resume": "Résumé",
     "newTab": "Opens in a new tab",
-    "contact": "Work & contact",
     "skip": "Skip intro",
     "ride": "Scroll to ride",
     "sound": "Ambience",
@@ -221,24 +222,10 @@
     "of": "of",
     "travel": "Riding to",
     "arrive": "Arrived at",
-    "photo": "The mounted rider in the mountain meadow",
     "peel": "Peel the sticker",
-    "remarks": "Remarks",
-    "name": "Name",
-    "clockIn": "In",
-    "clockOut": "Out",
-    "employer": "Employer",
-    "read": "Read",
-    "pickJob": "Pick a job to read the work",
-    "projectKeys": "Enter or right arrow for the next card, left arrow for the previous one",
-    "turn": "Lift to turn",
-    "tap": "Tap to turn",
-    "turnKeys": "Use arrow keys to turn",
-    "card": "card",
     "skillsHelp": "Use the arrow keys to explore checked skills",
     "proof": "shipped in",
-    "page": "Next page. Current page",
-    "allDetails": "Full experience"
+    "page": "Next page. Current page"
   },
   "music": {
     "src": "/music/tame-impala-loser.mp3",
@@ -353,23 +340,20 @@
       "point": "Point to a checked skill to see where it shipped."
     },
     "projects": {
-      "stamp": "Shipped",
-      "label": "Projects"
+      "label": "Projects",
+      "previous": "Previous project",
+      "next": "Next project"
     },
     "experience": {
-      "hint": "Select a row",
-      "current": "still clocked in",
-      "label": "Experience"
+      "label": "Experience",
+      "choose": "Choose an employer"
     },
     "contact": {
-      "headline": "For hire",
-      "caption": "Horse not included.",
-      "take": "Take one",
-      "hint": "to copy my email",
-      "copied": "Email copied.",
-      "last": "That was the last one. Email copied.",
-      "failed": "Copy failed. Select the email above.",
-      "label": "Contact"
+      "label": "Contact",
+      "headline": "Get in touch",
+      "copy": "Copy email address",
+      "copied": "Email copied",
+      "failed": "Select the address to copy it manually."
     }
   },
   "race": {

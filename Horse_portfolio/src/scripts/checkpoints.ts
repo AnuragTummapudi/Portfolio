@@ -58,7 +58,7 @@ export function watchCheckpoints() {
     if (waiting < 0 || opened !== waiting || event.defaultPrevented) return;
     if (
       document.documentElement.dataset.stage !== "ready" ||
-      document.querySelector("#race[open], #portfolio:popover-open")
+      document.querySelector("#race[open]")
     )
       return;
     waiting = -1;

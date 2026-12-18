@@ -6,14 +6,14 @@ import { terrainHeight } from "./terrain";
 import { initSticker } from "./sticker";
 import { initPencil } from "./pencil";
 import { initCards } from "./cards";
-import { initTimecard } from "./timecard";
-import { initTabs } from "./tabs";
+import { initExperience } from "./experience";
+import { initContact } from "./contact";
 import type { World } from "./world";
 
 // Each station's card is the paper notice from its trail post. As the horse arrives the paper leaves the board
 // and lifts to reading size beside the post; as he rides on it goes back. Position comes from where the horse
 // actually is (inertia included), so the card arrives with him, and every step reverses when scrolling back.
-// The card hangs from its pin like a pendulum: wind gusts, the moment it lifts, and a flick of the cursor all swing it.
+// Only About and Skills swing on their pins. Keep the other sheets level during arrival and interaction.
 const smooth = THREE.MathUtils.smoothstep,
   mix = THREE.MathUtils.lerp,
   clamp = THREE.MathUtils.clamp;
@@ -36,6 +36,7 @@ interface Card {
   limit: number;
   id: string;
   stopX: number;
+  steady: boolean;
   angle: number;
   spin: number;
   open: number;
@@ -78,6 +79,7 @@ for (const s of STATIONS) {
     limit: 0,
     id: s.id,
     stopX: s.x - STOP_BEFORE,
+    steady: el.classList.contains("stationery"),
     angle: -0.03,
     spin: 0,
     open: 0,
@@ -87,7 +89,7 @@ for (const s of STATIONS) {
   cards.push(card);
   sizes.observe(el);
   // flick it: sideways pointer speed, applied below the pin, swings the card
-  el.addEventListener("pointermove", (e) => {
+  if (!card.steady) el.addEventListener("pointermove", (e) => {
     // only a real flick: not reading, selecting text or dragging the sticker
     if (
       reduced.matches ||
@@ -107,14 +109,10 @@ for (const s of STATIONS) {
   if (pencil) initPencil(pencil);
   const stack = el.querySelector<HTMLElement>("[data-cards]");
   if (stack) initCards(stack);
-  const timecard = el.querySelector<HTMLElement>("[data-timecard]");
-  if (timecard) initTimecard(timecard);
-  const tabs = el.querySelector<HTMLElement>("[data-tabs]");
-  if (tabs) initTabs(tabs);
-  // a station's own interactions can jolt it on its pin (the time clock's punch)
-  el.addEventListener("station:nudge", (e) => {
-    if (!reduced.matches) card.spin += (e as CustomEvent<number>).detail;
-  });
+  const employers = el.querySelector<HTMLElement>("[data-employers]");
+  if (employers) initExperience(employers);
+  const copy = el.querySelector<HTMLButtonElement>("[data-copy-email]");
+  if (copy) initContact(copy);
 }
 
 // live local time where he is: a small sign that a person is on the other end
@@ -179,7 +177,7 @@ export function stationFrame(
     if (open >= 0.55 && !card.lifted && !snap) {
       card.lifted = true;
       rustle(0.8);
-      card.spin += 0.29;
+      if (!card.steady) card.spin += 0.29;
     }
     if (open < 0.32 && card.lifted) {
       card.lifted = false;
@@ -213,8 +211,7 @@ export function stationFrame(
     const e = reduced.matches ? (open > 0.5 ? 1 : 0) : smooth(open, 0, 1);
     // Pan just enough to keep the hooves clear. On short screens cap the
     // reading window instead of reducing everything to miniature type.
-    // Reserve space for the raised tape and the keyboard focus ring above
-    // these sheets. Keep the paper size and the route controls fixed.
+    // Preserve a small margin around the paper and its focus ring.
     const trim =
       card.id === "contact" || card.id === "experience" ? 0.45 * rem : 0;
     const hooves = portrait
@@ -274,7 +271,7 @@ export function stationFrame(
     const scale = mix(Math.max(0.02, (right.x - pin.x) / width), fit, e);
 
     // the pendulum: gravity pulls it plumb, the air damps it, the wind and the hand push it
-    if (!reduced.matches) {
+    if (!card.steady && !reduced.matches) {
       const steps = Math.ceil(dt / 0.008);
       for (let i = 0; i < steps; i++) {
         const h = dt / steps;
@@ -284,8 +281,10 @@ export function stationFrame(
         card.angle += card.spin * h;
       }
     } else card.angle = 0;
-    const angle = mix(-0.03, card.angle, e);
-    card.window.style.transform = `translate(${(x - width / 2).toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(4)}) rotate(${angle.toFixed(4)}rad)`;
+    const angle = card.steady ? 0 : mix(-0.03, card.angle, e);
+    // Snap the final position to whole pixels so the type stays crisp at rest.
+    const precision = card.steady && e === 1 ? 0 : 1;
+    card.window.style.transform = `translate(${(x - width / 2).toFixed(precision)}px, ${y.toFixed(precision)}px) scale(${scale.toFixed(4)}) rotate(${angle.toFixed(4)}rad)`;
     card.window.style.opacity = smooth(open, 0, 0.16).toFixed(3);
     const interactive =
       selected && distance < 0.55 && speed < 0.45 && open > 0.986;

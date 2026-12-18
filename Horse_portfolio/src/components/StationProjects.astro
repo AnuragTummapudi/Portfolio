@@ -1,134 +1,85 @@
 ---
 import { portfolio as p } from '../content';
-const ui = p.controls;
 import Station from './Station.astro';
-const { projects } = p;
-const { stamp } = p.stations.projects;
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
-// cards in a stack never sit perfectly square: a small fixed tilt each
-const tilt = (i: number) => ((((Math.sin(i * 78.233) * 43758.5453) % 1) + 1) % 1 - 0.5) * 1.6;
+import ProjectPrint from './ProjectPrint.astro';
+
+const { projects, controls: ui } = p;
+const copy = p.stations.projects;
 ---
-<Station id="projects" no={3} of={5} label={p.stations.projects.label} paper="cards">
-  <h2 class="sr-only">{p.stations.projects.label}</h2>
-  <div class="pj-stack" data-cards tabindex="0" role="group" aria-label={`${p.stations.projects.label}. ${ui.projectKeys}`}>
-    {projects.map((pr, i) => (
-      <section class="pj-card" data-card role="group" style={`--pos: ${i}; --tilt: ${tilt(i).toFixed(2)}deg`} aria-label={`${pr.name}, ${ui.card} ${i + 1} ${ui.of} ${projects.length}`}>
-        <div class="pj-face pj-front">
-          <span class="pj-hole" aria-hidden="true"></span><span class="pj-hole is-right" aria-hidden="true"></span>
-          <header class="pj-head"><h3>{pr.name}</h3></header>
-          <p class="pj-summary">{pr.summary}</p>
-          <p class="pj-tech">{pr.stack.join(' · ')}</p>
-          <footer class="pj-foot">
-            {pr.highlight && <p class="pj-note">{pr.highlight}</p>}
-            {pr.url && <a class="pj-link" href={pr.url} target="_blank" rel="noopener">{host(pr.url)}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M2 14 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> ({ui.newTab})</span></a>}
-          </footer>
-          <span class="pj-count" aria-hidden="true"><span class="key-hint">{ui.turnKeys} · </span>{i + 1} / {projects.length}{i === 0 && <><span class="pj-hint"> · {ui.turn}</span><span class="pj-hint is-touch"> · {ui.tap}</span></>}</span>
-          <span class="pj-stamp" aria-hidden="true">{stamp}</span>
-        </div>
-        <div class="pj-face pj-back" aria-hidden="true"><span class="pj-hole"></span><span class="pj-hole is-right"></span></div>
-      </section>
-    ))}
-    <span class="pj-ring" aria-hidden="true"></span><span class="pj-ring is-right" aria-hidden="true"></span>
+<Station id="projects" no={3} of={5} label={copy.label} paper="folio">
+  <div data-cards>
+    <h2>{copy.label}</h2>
+    <div class="leaves" aria-live="polite" aria-atomic="true">
+      {projects.map((project, i) => (
+        <section data-card hidden={i !== 0} aria-labelledby={`project-${i}`}>
+          <div class="print"><ProjectPrint index={i} /></div>
+          <h3 id={`project-${i}`}>{project.name}</h3>
+          <p>{project.summary}</p>
+          {project.highlight && <p class="evidence">{project.highlight}</p>}
+          <p class="stack">{project.stack.join(' · ')}</p>
+          {project.url && (
+            <a href={project.url} target="_blank" rel="noopener">
+              {new URL(project.url).hostname}
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg>
+              <span class="sr-only">({ui.newTab})</span>
+            </a>
+          )}
+        </section>
+      ))}
+    </div>
+    {projects.length > 1 && (
+      <div class="pager">
+        <button type="button" data-step="-1" aria-label={copy.previous}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        </button>
+        <span><span data-page-number>1</span> / {projects.length}</span>
+        <button type="button" data-step="1" aria-label={copy.next}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    )}
   </div>
 </Station>
-
 <style>
-  /* A 3×5 index card: white stock, a red header rule, pale blue rules the typed lines sit on, two punched holes */
-  :global(article.station[data-station='projects']) { --rule: 1.45rem; --head: 2.9rem; --hinge: 0.85rem; }
-  @media (min-width: 64rem) { :global(article.station[data-station='projects']) { width: min(29rem, 41vw); } }
-
-  /* the cards behind peek out below the front one: that edge counts as part of the stack's size */
-  .pj-stack { position: relative; z-index: 7; display: grid; padding-bottom: 0.9rem; perspective: 1600px; perspective-origin: 50% 0; border-radius: 3px; }
-  /* the cards paint over the stack's own outline, so the focus ring is a layer above them, drawn on the front card's paper */
-  .pj-stack:focus-visible { outline: none; }
-  .pj-stack:focus-visible::after { content: ''; position: absolute; inset: 0.4rem 0.4rem 1.3rem; z-index: 30; border-radius: 2px; outline: 2px solid var(--ink); pointer-events: none; }
-  .pj-card {
-    /* every card is cut to the same size: the tallest one sets it, so no card shows below the front one */
-    grid-area: 1 / 1; display: flex; flex-direction: column; position: relative; transform-style: preserve-3d; transform-origin: 50% var(--hinge);
-    /* lower cards peek out down and to the right, each a touch skewed; the one in hand turns over the rings */
-    transform: translate(calc(var(--pos) * 0.2rem), calc(var(--pos) * 0.28rem)) rotate(calc(var(--tilt) * min(var(--pos), 1))) rotateX(var(--flip, 0deg));
-    z-index: calc(10 - var(--pos));
-    transition: transform 0.35s var(--ease-out);
+  [data-cards] { position:relative; }
+  .leaves { display:grid; margin-top:1.15rem; touch-action:pan-y pinch-zoom; }
+  /* Reserve the tallest leaf so the controls stay under the pointer. */
+  section { position:relative; grid-area:1 / 1; min-width:0; padding-bottom:3.95rem; }
+  section[hidden] { display:block !important; visibility:hidden; }
+  .print { float:right; width:24%; aspect-ratio:96/86; margin:-.3rem 0 .4rem .95rem; }
+  h3 { margin:0; font-weight:650; font-size:1.2rem; line-height:1.24; letter-spacing:-.025em; }
+  p { margin:.52rem 0 0; text-wrap:pretty; }
+  .evidence { clear:both; color:var(--accent); font-weight:570; font-size:.94em; }
+  .stack { color:var(--muted); font-size:.86em; }
+  .pager, a { position:absolute; bottom:0; display:flex; align-items:center; min-height:44px; color:var(--accent); }
+  a { left:0; gap:.32rem; font-size:.92em; font-weight:620; max-width:calc(100% - 8rem); overflow-wrap:anywhere; }
+  svg { width:1.38rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  a svg { width:1rem; flex:none; }
+  .pager { right:-.6rem; font-size:.88rem; font-variant-numeric:tabular-nums; }
+  [data-cards]::after { content:''; position:absolute; bottom:calc(44px + .48rem); left:0; right:0; border-top:1px solid var(--rule); }
+  button { display:grid; place-items:center; width:44px; height:44px; }
+  @media (max-width: 42rem) {
+    .leaves { margin-top:1rem; }
+    .print { margin-left:.6rem; }
+    h3 { font-size:1.07rem; }
   }
-  .pj-card.is-flipping { transition: none; }
-  .pj-card:not(.is-top) { pointer-events: none; }
-  .pj-card.is-top { cursor: grab; }
-  .pj-card.is-top:active { cursor: grabbing; }
-
-  .pj-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; }
-  .pj-front {
-    flex: 1; position: relative; min-height: calc(var(--rule) * 8 + var(--head)); padding: 0.55rem 1.2rem calc(var(--rule) + 0.9rem);
-    background:
-      linear-gradient(transparent calc(var(--head) - 2px), rgb(205 70 70 / 0.6) calc(var(--head) - 2px), rgb(205 70 70 / 0.6) calc(var(--head) - 0.5px), transparent calc(var(--head) - 0.5px)),
-      repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgb(70 110 175 / 0.22) calc(var(--rule) - 1px) var(--rule)) 0 var(--head) / 100% 100% no-repeat,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(170deg, #fdfcf8, #f6f4ec);
-    box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.22), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+  @media (max-height:660px) and (max-width:42rem) {
+    .leaves { margin-top:.64rem; }
+    p { margin-top:.3rem; }
+    h3 { font-size:1rem; }
+    section { padding-bottom:3.6rem; }
+    .print { width:21%; }
+    a { max-width:calc(100% - 7.15rem); }
   }
-  /* the back of a card is plain stock: no rules */
-  .pj-back {
-    position: absolute; inset: 0; transform: rotateX(180deg);
-    background: linear-gradient(rgb(0 0 0 / calc(var(--shade, 0) * 0.08)) 0 0), linear-gradient(190deg, #f3f1e8, #eae6da); box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.22);
+  /* On very short windows expose page navigation before the first scroll. */
+  :global(.paper-window[data-lenis-prevent]) .pager { bottom:auto; top:-.25rem; }
+  :global(.paper-window[data-lenis-prevent]) a { max-width:100%; }
+  @media (prefers-reduced-motion:no-preference) {
+    section:not([hidden]) { animation:leaf .25s var(--ease-out); }
+    @keyframes leaf { from { opacity:0; translate:var(--turn, 0) 0; } }
+    button svg, a svg { transition:translate .2s var(--ease-out); }
+    button:first-child:hover svg { translate:-3px 0; }
+    button:last-child:hover svg { translate:3px 0; }
+    a:hover svg { translate:2px -2px; }
   }
-  .pj-back .pj-hole { top: auto; bottom: calc(var(--hinge) - 0.22rem); }
-  .pj-hole { position: absolute; top: calc(var(--hinge) - 0.22rem); left: 1.6rem; width: 0.44rem; height: 0.44rem; border-radius: 50%; background: #3b3a35; box-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.6); opacity: 0.75; }
-  .pj-hole.is-right { left: auto; right: 1.6rem; }
-  /* binder rings: steel loops that go down through the holes and stand well above the stack; lit from above */
-  .pj-ring {
-    position: absolute; z-index: 20; top: -1.5rem; left: calc(1.6rem + 0.22rem - 0.55rem); width: 1.1rem; height: calc(var(--hinge) + 1.65rem);
-    border-radius: 50% / 45%; border: 0.17rem solid; border-color: #e2e5e8 #9ea3a8 transparent #7d8287;
-    filter: drop-shadow(1px 1.5px 0.6px rgb(0 0 0 / 0.4)); pointer-events: none;
-  }
-  .pj-ring.is-right { left: auto; right: calc(1.6rem + 0.22rem - 0.55rem); }
-
-  .pj-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; height: calc(var(--head) - 0.55rem); padding: 0 0 0.3rem 0; }
-  .pj-head h3 { margin: 0; font: 400 1.86rem/1 'Instrument Serif', Georgia, serif; letter-spacing: -0.005em; }
-  /* numbered in pencil on the bottom line, the way a card file is; the first card also says how to turn it */
-  .pj-hint.is-touch { display: none; }
-  @media (hover: none) { .pj-hint { display: none; } .pj-hint.is-touch { display: inline; } }
-  .pj-count { position: absolute; left: 1.2rem; bottom: 0.9rem; line-height: var(--rule); font: italic 400 0.95rem/var(--rule) 'Instrument Serif', Georgia, serif; color: var(--pencil); font-variant-numeric: tabular-nums; -webkit-mask-image: var(--grain); mask-image: var(--grain); }
-  /* typed text sits on the rules */
-  .pj-summary, .pj-tech, .pj-note, .pj-link { margin: 0; line-height: var(--rule); }
-  .pj-summary { padding-top: 0.12rem; text-wrap: pretty; }
-  .pj-tech { color: var(--pencil); font-size: 0.8125rem; }
-  .pj-foot { display: flex; flex-direction: column; align-items: flex-start; }
-  .pj-note { font: italic 400 1.02rem/var(--rule) 'Instrument Serif', Georgia, serif; color: var(--graphite); -webkit-mask-image: var(--grain); mask-image: var(--grain); }
-  .pj-link { color: var(--ink); font-weight: 500; text-decoration-color: rgb(35 30 24 / 0.35); text-underline-offset: 0.15em; }
-  .pj-link:hover { text-decoration-color: currentColor; }
-
-  /* a rubber stamp: red ink, uneven, a little crooked, and it is pressed on the first time the card comes to the front */
-  .pj-stamp {
-    position: absolute; right: 1rem; bottom: 0.75rem; pointer-events: none;
-    font: 700 0.8rem/1 var(--ui); letter-spacing: 0.075em; text-transform: uppercase; color: rgb(151 32 23 / 0.93);
-    border: 2px solid currentColor; border-radius: 3px; box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3.5px currentColor;
-    padding: 0.32rem 0.6rem; transform: rotate(-6deg) scale(1); opacity: 0; mix-blend-mode: multiply;
-    -webkit-mask-image: var(--grain), linear-gradient(100deg, #000 55%, rgb(0 0 0 / 0.55)); mask-image: var(--grain), linear-gradient(100deg, #000 55%, rgb(0 0 0 / 0.55));
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-  }
-  .is-stamped .pj-stamp { opacity: 1; animation: stamp 0.22s cubic-bezier(.2,.75,.28,1) both; }
-  @keyframes stamp { from { opacity: 0; transform: rotate(-3deg) scale(1.35); } 60% { opacity: 1; } }
-
-  @media (max-width: 40rem) {
-    :global(article.station[data-station='projects']) { --rule: 1.35rem; --head: 2.85rem; } /* a little taller, so the title clears the rings */
-    .pj-front { padding: 0.5rem 0.95rem calc(var(--rule) + 0.75rem); }
-    .pj-count { left: 0.95rem; bottom: 0.75rem; }
-    .pj-head h3 { font-size: 1.58rem; }
-    .pj-stamp { right: 0.7rem; bottom: 0.6rem; font-size: 0.7rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pj-card { transition: none; }
-    .is-stamped .pj-stamp { animation: none; }
-  }
-
-  .key-hint {display:none}
-  .pj-stack:focus-visible .key-hint {display:inline;}
-  .pj-stack:focus-visible .pj-hint {display:none}
-  .pj-count {color:#302c22;font-size:1.04rem;mask-image:none;-webkit-mask-image:none;}
-  .pj-link {font-weight:640; text-underline-offset:.16em; display:flex; align-items:center; gap:.4rem; min-height:44px;}
-  .pj-tech {color:#46433b;font-size:.855rem}
-  .pj-note {color:#334d3e;font-size:1.12rem;}
-  .pj-head h3 {letter-spacing:-.018em}
-  .pj-stamp {border-radius:1px;}
-  .pj-card:not(.is-top) .pj-face > *:not(.pj-hole) {visibility:hidden}
-  @media(max-width:40rem){.pj-note {font-size:1.04rem} .pj-count {left:.95rem} }
 </style>

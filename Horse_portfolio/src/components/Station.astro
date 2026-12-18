@@ -1,11 +1,12 @@
 ---
-// The shell every ride station shares: the paper it is printed on, how it is pinned, and its hand-written number.
+// Each sheet lifts from a trail post. Only the first two notices swing on their pins.
 // stations-ui.ts sets its transform (position, scale, swing) per frame from the ride.
 
 import {portfolio} from '../content';
 const ui = portfolio.controls;
-interface Props { id: string; no: number; of: number; label: string; paper: 'notice' | 'pad' | 'cards' | 'timecard' | 'flyer' }
+interface Props { id: string; no: number; of: number; label: string; paper: 'notice' | 'pad' | 'folio' | 'journal' | 'postcard' }
 const { id, no, of, label, paper } = Astro.props;
+const steady = paper !== 'notice' && paper !== 'pad';
 
 // an engineering pad sheet tears along a row of round perforation holes: a shallow half-round bite per hole,
 // and here and there a hole that tore unevenly. Fixed per build.
@@ -20,9 +21,9 @@ const tear = paper === 'pad'
   : '';
 ---
 <div class="paper-window">
-<article tabindex="-1" class="station is-off" data-station={id} data-paper={paper} aria-label={label} inert style={tear ? `--tear: ${tear}` : undefined}>
+<article tabindex="-1" class:list={["station is-off", { stationery: steady }]} data-station={id} data-paper={paper} aria-label={label} inert style={tear ? `--tear: ${tear}` : undefined}>
   <span class="st-pin" aria-hidden="true"></span>
-  <span class="st-no" title={`${ui.stop} ${no} ${ui.of} ${of}`}><span aria-hidden="true">№ {no} / {of}{paper === 'cards' && <span class="st-tag-label">{label}</span>}</span><span class="sr-only">{ui.stop} {no} {ui.of} {of}</span></span>
+  <span class="st-no" title={`${ui.stop} ${no} ${ui.of} ${of}`}><span aria-hidden="true">№ {no} / {of}</span><span class="sr-only">{ui.stop} {no} {ui.of} {of}</span></span>
   <slot />
   {paper === 'notice' && <span class="st-dogear" aria-hidden="true"></span>}
 </article>
@@ -65,41 +66,61 @@ const tear = paper === 'pad'
     clip-path: polygon(var(--tear), 100% 100%, 0 100%);
   }
 
-  /* a punch-clock time card: buff card stock, the corner clipped so it only goes into the clock one way round,
-     and the hole it hangs from (the meadow shows through it) on an iron nail */
-  [data-paper='timecard'] { padding-top: 1.9rem; }
-  [data-paper='timecard']::before {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(120% 90% at 35% 15%, #f2e8cf, #ebdfc1 60%, #dccda8);
-    clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%, 0 1.5rem);
-    -webkit-mask: radial-gradient(circle at 50% 0.95rem, transparent 0.42rem, #000 0.45rem);
-    mask: radial-gradient(circle at 50% 0.95rem, transparent 0.42rem, #000 0.45rem);
+  /* A small set of keepsakes printed on the same uncoated stock. */
+  .station.stationery {
+    --ink: #202f28;
+    --muted: #515d54;
+    --accent: #215643;
+    --rule: #33493838;
+    --page: #f8f5e9;
+    --edge: #e9e4d2;
+    --inset: clamp(1.15rem, 2.15vw, 1.95rem);
+    width: min(29rem, 92vw);
+    padding: 1.6rem var(--inset) 1.2rem;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    filter: none;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px #1d211b33, 0 14px 26px -7px #1d211b66;
   }
-  [data-paper='timecard'] .st-pin { top: 0.75rem; width: 0.4rem; height: 0.4rem; margin-left: -0.2rem; background: radial-gradient(circle at 35% 30%, #a7a29a, #5a5650 45%, #2a2825); box-shadow: 1px 1.5px 1.5px rgb(0 0 0 / 0.55); }
-  [data-paper='timecard'] .st-pin::before { content: ''; position: absolute; inset: -0.22rem; z-index: -1; border-radius: 50%; box-shadow: inset 0 0.1rem 0.18rem rgb(0 0 0 / 0.6), 0 0.07rem 0 rgb(255 250 235 / 0.55); }
+  .stationery::before {
+    background: radial-gradient(ellipse at 25% 0%, #fffef785, transparent 85%),
+      linear-gradient(112deg, var(--page) 56%, var(--edge) 145%);
+    border-radius: inherit;
+  }
+  .stationery::after {
+    content: ''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background: #715831; opacity: .095; mask-image: var(--grain);
+  }
+  .stationery[data-paper=folio] {
+    --page: #f7f7ed; --edge: #e0e9df;
+    box-shadow: 0 1px #c9cabc, 0 5px #f1efdf, 0 6px #bbbcae,
+      0 10px #e2e1d4, 0 14px 24px #171e184d;
+  }
+  .stationery[data-paper=journal] { --page: #f8f3e5; --edge: #efe2c6; }
+  .stationery[data-paper=postcard] { --page: #f9f5e8; --edge: #efe5cf; }
+  .paper-window[data-lenis-prevent] [data-paper=folio] .st-no,
+  .stationery[data-paper=postcard] .st-no { clip-path:inset(50%); }
+  .stationery .st-pin {
+    top: .62rem; width: .76rem; height: .76rem; margin-left: -.38rem;
+    background: radial-gradient(circle at 35% 28%, #fff1bd, #c6a160 40%, #755523 76%);
+    box-shadow: 0 1px 1px #3b301b86, -1px 3px 4px #56361f44;
+  }
+  .stationery .st-no { position:absolute; right:var(--inset); top:1.7rem; transform:none; margin:0; font-size:1rem; color:var(--muted); }
+  .stationery :global(h2) { margin:0; font:400 clamp(2.18rem,3.05vw,2.65rem)/1.05 var(--serif); letter-spacing:-.018em; }
+  .stationery :global(:is(a,button):focus-visible) { outline-color:var(--accent); border-radius:2px; }
+  .stationery :global(a) { text-decoration-color: #28523e70; }
+  .stationery :global(a:hover) { text-decoration-color:currentColor; }
+  @media(max-width: 42rem) {
+    .station.stationery { padding-block:1.4rem .95rem; font-size:.94rem; }
+    .stationery .st-no { top:1.5rem; }
+  }
 
-  /* a flyer run off on canary copier paper: a faint fold, the dark edge the copier leaves, and a fringe of tabs along the
-     bottom that the flyer itself draws. It is stuck up with a strip of masking tape */
-  [data-paper='flyer'] {
-    --pad: 1.4rem; --fringe: 11.2rem; --fold: 70%;
-    /* toner: solid black with a fleck missing here and there */
-    --toner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 4.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
-    --stock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), #f2e492;
-    width: min(25rem, 92vw); padding: 1.3rem var(--pad) 0;
-  }
-  [data-paper='flyer']::before {
-    bottom: var(--fringe);
-    background:
-      linear-gradient(90deg, rgb(30 26 10 / 0.3), transparent 2px, transparent calc(100% - 5px), rgb(30 26 10 / 0.12)),
-      linear-gradient(180deg, transparent var(--fold), rgb(60 50 0 / 0.06) calc(var(--fold) + 1px), rgb(255 255 255 / 0.35) calc(var(--fold) + 2px), transparent calc(var(--fold) + 4px)),
-      radial-gradient(120% 95% at 28% 12%, rgb(255 250 205 / 0.5), transparent 52%, rgb(96 74 8 / 0.24) 125%),
-      var(--stock);
-  }
-  [data-paper='flyer'] .st-pin {
-    top: -0.75rem; width: 5.4rem; height: 1.5rem; margin-left: -2.9rem; border-radius: 0; rotate: -2.5deg; box-shadow: none;
-    background: repeating-linear-gradient(92deg, rgb(120 95 45 / 0.07) 0 1px, transparent 1px 3px), linear-gradient(rgb(238 224 190 / 0.95), rgb(226 208 166 / 0.95));
-    clip-path: polygon(0 8%, 2% 22%, 0 40%, 2.5% 58%, 0.5% 78%, 2% 100%, 98% 100%, 100% 84%, 98% 66%, 100% 46%, 97.5% 28%, 99% 0, 1% 0);
+  @media (max-height:660px) and (max-width:42rem) {
+    .station.stationery { --inset:.96rem; padding-block:1.22rem .55rem; font-size:.9rem; line-height:1.37; }
+    .stationery :global(h2) { font-size:1.95rem; }
+    .stationery .st-pin { top:.45rem; }
   }
 
   .st-pin { position: absolute; left: 50%; top: 0.55rem; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem; border-radius: 50%; box-shadow: 1px 2px 2px rgb(0 0 0 / 0.45); }
@@ -110,21 +131,6 @@ const tear = paper === 'pad'
   /* numbered by hand on the corner, the way a trail marker is */
   .st-no { display: block; margin-top: 0.35rem; font: italic 400 1rem/1 'Instrument Serif', Georgia, serif; color: var(--pencil); transform: rotate(-2deg); transform-origin: 0 50%; width: max-content; }
 
-  /* a stack of index cards on binder rings: no sheet of its own, no pin. Its number is on a manila tag tied to the ring */
-  [data-paper='cards'] { padding: 0; }
-  [data-paper='cards']::before { display: none; }
-  [data-paper='cards'] .st-pin { display: none; }
-  [data-paper='cards'] .st-no {
-    /* threaded on the left binder ring through its punched hole (the ring passes in front of it), tipped up off the stack;
-       it sits under the stack, so a card turning over the rings swings across it */
-    position: absolute; z-index: 1; left: 1.42rem; top: -2.8rem; margin: 0; padding: 0.35rem 0.55rem 0.35rem 0.85rem;
-    font-size: 0.95rem; line-height: 1.05; color: #423828; transform: rotate(-14deg); transform-origin: 0.4rem 50%;
-    background: radial-gradient(circle at 0.4rem 50%, transparent 0.14rem, rgb(0 0 0 / 0.12) 0.15rem, transparent 0.2rem), linear-gradient(#d9c39a, #cdb385);
-    clip-path: polygon(0.45rem 0, 100% 0, 100% 100%, 0.45rem 100%, 0 70%, 0 30%);
-    filter: drop-shadow(1px 2px 1.5px rgb(0 0 0 / 0.25)); /* clip-path would cut a box-shadow */
-  }
-  .st-tag-label { display: block; font-size: 0.8rem; }
-
   .st-dogear {
     position: absolute; right: 0; bottom: 0; width: 1.6rem; height: 1.6rem;
     background: linear-gradient(315deg, transparent 50%, #d6c9ad 50%, #e6dcc6 70%, #cfc0a2);
@@ -134,8 +140,6 @@ const tear = paper === 'pad'
   @media (max-width: 40rem) {
     .station { padding: 1.1rem 1.15rem 1.25rem; font-size: 0.875rem; }
     [data-paper='pad'] { padding-top: 1.35rem; }
-    [data-paper='cards'] { padding: 0; }
-    [data-paper='flyer'] { --pad: 1.15rem; --fringe: 9.9rem; --fold: 65.5%; padding: 1rem var(--pad) 0; }
   }
 
   .station:focus-visible { outline:2px solid var(--ivory); outline-offset:6px; }
@@ -147,17 +151,15 @@ const tear = paper === 'pad'
   .paper-window[data-lenis-prevent] { overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:#7b6b51 #ece6d9; }
   .paper-window[data-lenis-prevent]:has(.is-open) { pointer-events:auto }
   .paper-window[data-lenis-prevent] .station { filter:none }
+  .paper-window[data-lenis-prevent]:has(.stationery) {
+    mask-image:linear-gradient(black calc(100% - .8rem), transparent);
+    padding-bottom:.8rem;
+  }
   .paper-window[data-lenis-prevent] .station:focus-visible {outline:2px solid var(--ink); outline-offset:-4px}
-  .paper-window[data-lenis-prevent] [data-paper=cards] {margin-top:3.9rem;}
-  .paper-window[data-lenis-prevent] [data-paper=flyer] {margin-top:.9rem;}
-  .station:not([data-paper=cards]) .st-no { font-size:.96rem; text-align:right; margin:0 .15rem -.55rem auto; transform:rotate(2deg); width:max-content; }
+  .station:not(.stationery) .st-no { font-size:.96rem; text-align:right; margin:0 .15rem -.55rem auto; transform:rotate(2deg); width:max-content; }
   [data-paper=notice] .st-pin { width:.92rem;height:.92rem; box-shadow: -1px 2px 2px #49351377,-2px 5px 6px #49351333; }
   [data-paper=pad]::before { box-shadow:inset 5px 0 8px #7d7e6326; }
-  [data-paper=flyer] .st-pin { width:6.25rem; margin-left:-3rem; height:1.65rem; }
   @media(max-width:40rem) {
     .station {padding-inline:1.05rem}
-    [data-paper=cards] {padding:0}
-    [data-paper=flyer] {--pad:1rem}
-    [data-paper=timecard] {padding-top:1.5rem}
   }
 </style>

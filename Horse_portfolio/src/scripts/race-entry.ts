@@ -8,7 +8,7 @@ import { STATIONS } from "./stations";
 import { quietTrail } from "./sound";
 
 export type Stage = Awaited<ReturnType<typeof createActor>>;
-export function raceEntry(actor: Stage, lenis: Lenis, reader: HTMLElement) {
+export function raceEntry(actor: Stage, lenis: Lenis) {
   const dialog = document.querySelector<HTMLDialogElement>("#race")!;
   const contact = document.querySelector<HTMLElement>(
     '[data-station="contact"]',
@@ -37,7 +37,6 @@ export function raceEntry(actor: Stage, lenis: Lenis, reader: HTMLElement) {
   const html = document.documentElement;
   const active = () =>
     contact.classList.contains("is-open") &&
-    !reader.matches(":popover-open") &&
     !dialog.open &&
     html.dataset.stage === "ready";
   let game: Game | undefined,
@@ -58,7 +57,6 @@ export function raceEntry(actor: Stage, lenis: Lenis, reader: HTMLElement) {
   new MutationObserver(refresh).observe(html, {
     attributeFilter: ["data-stage"],
   });
-  reader.addEventListener("toggle", refresh);
   const reflect = () => {
     toggle.setAttribute("aria-pressed", String(sound));
     toggle.querySelector("b")!.textContent = sound ? copy.on : copy.off;
@@ -87,8 +85,7 @@ export function raceEntry(actor: Stage, lenis: Lenis, reader: HTMLElement) {
   const available = (target: EventTarget | null) => {
     if (trigger.hidden || !active()) return false;
     const wrap = contact.parentElement!;
-    // Only short screens have a scrollable paper window. The swinging
-    // tear-off tabs can extend past the paper even when it fits in full.
+    // Finish scrolling a short screen’s Contact card before entering the race.
     return !(
       target instanceof Node &&
       wrap.contains(target) &&

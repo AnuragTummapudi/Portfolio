@@ -348,23 +348,3 @@ export function thud(level = 1) {
   body.start(t);
   body.stop(t + 0.12);
 }
-
-/** A time clock punching a card: the lever's clack, then the print head striking a beat later. */
-export function punch(level = 1) {
-  if (!audible()) return;
-  const click = (freq: number, gain: number, length: number) => {
-    const t = context!.currentTime;
-    const source = noiseSource(length)!; // starts now
-    const band = context!.createBiquadFilter();
-    band.type = 'bandpass';
-    band.frequency.value = freq;
-    band.Q.value = 1.4;
-    const env = context!.createGain();
-    env.gain.setValueAtTime(0.0001, t);
-    env.gain.linearRampToValueAtTime(gain * level, t + 0.002);
-    env.gain.exponentialRampToValueAtTime(0.0001, t + length);
-    source.connect(band).connect(env).connect(master);
-  };
-  click(1800, 0.35, 0.035);
-  setTimeout(() => { click(900, 0.5, 0.06); thud(0.45 * level); }, 75);
-}
