@@ -124,14 +124,12 @@ function fallback(error: unknown) {
   if (!sheet.matches(":popover-open")) sheet.showPopover();
 }
 canvas.addEventListener("webglcontextlost", fallback);
-const timeout = setTimeout(() => fallback("Loading timed out"), 12000);
 async function boot() {
   const { createActor } = await import("./actor");
   const actor = await createActor(canvas, () => quality);
+  if (failed) return;
   const { render } = actor;
   const race = raceEntry(actor, lenis, sheet);
-  if (failed) return;
-  clearTimeout(timeout);
   const print = document.querySelector<HTMLImageElement>(
     "[data-selvedge-print]",
   );

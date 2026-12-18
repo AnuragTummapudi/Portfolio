@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { createRider } from "./rider";
 import { locomotion } from "./stride";
 import { clouds } from "./clouds";
-import { createHorse } from "./horse";
 import { pathAt } from "./stations";
 import { stationFrame } from "./stations-ui";
 import { createWorld } from "./world";
@@ -24,52 +23,28 @@ export async function createActor(
   renderer.shadowMap.type = THREE.PCFShadowMap; // soft by default since r186
   const world = createWorld(renderer, quality());
   const requested = new URLSearchParams(location.search).get("rider");
-  const useSelvedge = !profile && requested !== "legacy";
-  const [bay, character] = await Promise.all([
-    profile
+  // Keep the cloud cover until both rigs have been downloaded and decoded.
+  // Only the explicit comparison URL can select the older rider.
+  const [bay, character, customPair] = await Promise.all([
+    import("./bay").then((m) => m.loadBay()),
+    requested === "legacy"
       ? null
-      : Promise.race([
-          import("./bay")
-            .then((m) => m.loadBay())
-            .catch((e) => {
-              console.warn("Mounted fallback", e);
-              return null;
-            }),
-          new Promise<null>((r) => setTimeout(() => r(null), 2500)),
-        ]),
-    useSelvedge
-      ? Promise.race([
-          import("./selvedge")
-            .then((m) => m.loadSelvedge())
-            .catch((error) => {
-              console.warn("Rider fallback", error);
-              return null;
-            }),
-          new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000)),
-        ])
-      : null,
+      : import("./selvedge").then((m) => m.loadSelvedge()),
+    profile ? import("./mounted-rig").then((m) => m.loadPair(profile)) : null,
     world.landscape,
   ]);
-  const { body, neck, ears, tail, flex } = bay ?? createHorse();
-  const selvedge = bay && character ? character(body, neck, bay.bit) : null;
+  const { body, neck, ears, flex } = bay;
+  const selvedge = character?.(body, neck, bay.bit);
   const rider = selvedge
     ? null
-    : createRider(body, neck, bay?.portrait, bay?.bit);
+    : createRider(body, neck, bay.portrait, bay.bit);
   canvas.dataset.rider = selvedge ? "selvedge" : "legacy";
 
   world.carrier.add(body);
-  if (bay) world.carrier.add(bay.scene);
-  const gait = locomotion(world.carrier, body, !!bay);
-  // Keep a complete local pair on any network, clip or socket failure.
+  world.carrier.add(bay.scene);
+  const gait = locomotion(world.carrier, body, true);
   const local = [...world.carrier.children];
-  let pair = profile
-    ? await Promise.race([
-        import("./mounted-rig")
-          .then((m) => m.loadPair(profile))
-          .catch(() => null),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
-      ])
-    : null;
+  let pair = customPair;
   if (pair) {
     local.forEach((o) => (o.visible = false));
     world.carrier.add(pair.root);
@@ -122,13 +97,13 @@ export async function createActor(
     previousX = x;
     stationFrame(world, x, time, dt, target, speed, snap);
     const t = reduced.matches ? 0 : time;
-    bay?.blink(t);
+    bay.blink(t);
     rideSound(t, x, speed, screenX);
     const motion = gait(dt, t, speed, screenX, snap || reduced.matches);
-    const { amount, beat, phase, turn } = motion;
+    const { beat, turn } = motion;
     snap = false;
     const grazing =
-      bay?.trail?.(
+      bay.trail?.(
         t,
         dt,
         motion,
@@ -138,18 +113,6 @@ export async function createActor(
         reduced.matches,
         world.muzzle,
       ) ?? 0;
-    if (!bay) {
-      neck.rotation.z =
-        0.085 +
-        0.017 * Math.sin(0.81 * t) +
-        0.022 * Math.sin(0.32 * t) +
-        amount * 0.044 * Math.sin(phase * 2 + 0.4);
-      neck.rotation.y = 0.032 * Math.sin(0.52 * t) + turn * 0.13;
-      tail.rotation.z = 0.05 + amount * 0.285 + 0.046 * Math.sin(t * 2.6);
-      tail.rotation.x =
-        0.06 * Math.sin(t * 2) +
-        0.38 * Math.sin(t * 5) * Math.pow(Math.max(0, Math.cos(t * 0.91)), 12);
-    }
     ears.forEach((ear, i) => {
       ear.rotation.x =
         (i ? 1 : -1) *
