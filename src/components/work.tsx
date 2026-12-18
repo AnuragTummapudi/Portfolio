@@ -44,7 +44,6 @@ export function Experience() {
             <span className="role">{job.role}</span>
             <span className="dates">{job.dates}</span>
           </header>
-          {job.summary && <p>{job.summary}</p>}
           <ul>
             {job.points.map(({ lead, site, rest }) => (
               <li key={lead}>

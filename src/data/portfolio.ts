@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import ieltsappImg from "../../public/projects/ieltsapp.webp";
 import oetImg from "../../public/projects/oet.webp";
 import ptescoreImg from "../../public/projects/ptescore.webp";
 import indusImg from "../../public/projects/indus.webp";
@@ -40,11 +39,6 @@ export type Site = {
 };
 
 export const sites = {
-  ielts: {
-    title: "IELTS Top",
-    href: "https://app.ieltstop.com/",
-    src: ieltsappImg,
-  },
   oet: {
     title: "OET Pulse",
     href: "https://app.oetpulse.com/",
@@ -126,7 +120,6 @@ type Job = {
   name: string;
   role: string;
   dates: string;
-  summary?: string;
   logo?: StaticImageData;
   site?: Site;
   points: { lead: string; site?: Site; rest?: string }[];
@@ -136,54 +129,60 @@ export const jobs: Job[] = [
   {
     name: "Freelance",
     role: "Full-Stack & AI Developer",
-    dates: "Jun 2026 — Present",
-    summary: "I built three exam prep platforms end to end.",
+    dates: "Jun 2026 – Present",
     points: [
       {
-        lead: "Moved mock exam scoring for ",
-        site: sites.ielts,
-        rest: " to the server. Writing and speaking scores are calculated in parallel, and retries can’t overwrite newer results.",
+        lead: "Built IELTS Top’s scoring service with Python and FastAPI. It grades writing and speaking in parallel and retries only failed sections.",
       },
       {
-        lead: "Built and tested seat allocation for IELTS institutes so two students signing up at once can’t both claim the last seat.",
+        lead: "Used RAG to ground LLM feedback in rubrics and sample answers. Tuned prompts by comparing predicted scores with reference bands.",
       },
       {
-        lead: "Built a clinical speaking simulator for ",
+        lead: "Designed a voice simulator for ",
         site: sites.oet,
-        rest: " where learners can talk to an AI patient with a 3D avatar or switch to text.",
+        rest: ". When the AI patient fails to reply, the simulator retries with the saved transcript so learners can continue without repeating the turn.",
       },
       {
-        lead: "Moved ",
+        lead: "Added a MongoDB grading queue to ",
         site: sites.pte,
-        rest: " mock exams from browser storage to MongoDB. A queue retries AI feedback without duplicating reports.",
+        rest: ". Workers reject out-of-range AI scores, skip duplicate jobs and keep a version history for each report.",
       },
     ],
   },
   {
     name: "IndusLabs AI",
     role: "AI Engineering Intern",
-    dates: "Jul — Dec 2025",
+    dates: "Jul – Dec 2025",
     logo: induslabsImg,
     site: sites.indus,
     points: [
       {
-        lead: "Built LiveKit voice agents that transcribe speech as it arrives, remember the conversation, call tools and speak back in real time.",
+        lead: "Cut voice response latency from 600 ms to 200 ms by tuning how the agent streamed speech and split replies for synthesis.",
       },
       {
-        lead: "Built dashboards in React, Node.js and MongoDB so the team could inspect conversations and trace each tool call.",
+        lead: "Connected streaming speech recognition, LLM tool calls and speech synthesis in LiveKit, keeping context across turns.",
+      },
+      {
+        lead: "Built a React dashboard with Node.js and MongoDB to trace agent tool calls back to the conversation turns that triggered them.",
       },
     ],
   },
   {
     name: "JTPL",
     role: "Founding Associate Engineer",
-    dates: "Jun — Nov 2025",
+    dates: "Jun – Nov 2025",
     points: [
       {
-        lead: "Helped build HarSewa, a platform for finding government schemes, using React, Node.js, Express and MongoDB.",
+        lead: "Designed MongoDB data models and built REST APIs with Node.js and Express for HarSewa’s directory of government schemes.",
       },
       {
-        lead: "Contributed to the ",
+        lead: "Implemented search across scheme descriptions so people could find programs without knowing their official names.",
+      },
+      {
+        lead: "Built an AI workflow that parses documents and generates summaries for review.",
+      },
+      {
+        lead: "Developed React pages for HarSewa and contributed to the ",
         site: sites.marquee,
         rest: " website.",
       },

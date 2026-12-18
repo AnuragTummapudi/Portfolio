@@ -6,7 +6,7 @@ const articles = [
     slug: "a-shortcut-for-dictation",
     title: "A keyboard shortcut for speaking",
     description:
-      "How the press and release of a key shape dictation in LocalFlow.",
+      "How LocalFlow handles a double tap, a cancelled recording and a missing cursor.",
     date: "2026-12-17",
     draft: false,
   },
@@ -14,7 +14,7 @@ const articles = [
     slug: "voice-latency",
     title: "Where a voice agent spends its time",
     description:
-      "A way to measure the pause between two turns in a conversation.",
+      "Tracing an 840 ms pause from the caller’s last word to the first audible reply.",
     date: "2026-12-17",
     draft: false,
   },

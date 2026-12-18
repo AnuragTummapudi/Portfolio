@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="458" viewBox="0 0 540 458" role="img" aria-labelledby="title desc">
+  <title id="title">Two paths through a streaming voice agent</title>
+  <desc id="desc">Speech is transcribed while a turn detector listens. A model can draft early, but audio waits for permission to speak. If the caller interrupts, the agent can stop playback.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".8" fill="#ccd2de"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="m2 1 4 3-4 3" fill="none" stroke="#486085" stroke-width="1.4"/>
+    </marker>
+    <style>
+      text { font: 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill:#293959 }
+      .name { font-size:20px; font-weight:600 }
+      .note { fill:#4b5b72 }
+      .caption { font:italic 21px Georgia,serif }
+      .blue { fill:#294cba }
+      .rust { fill:#9a452b }
+      .green { fill:#106453 }
+      .wire { fill:none; stroke:#486085; stroke-width:2; marker-end:url(#arrow) }
+      .line { stroke-width:2.3; stroke-linejoin:round; stroke-linecap:round; fill:none }
+    </style>
+  </defs>
+  <rect width="540" height="458" fill="#f7f8fc"/>
+  <rect width="540" height="458" fill="url(#grid)"/>
+  <g class="wire">
+    <path d="M252 61v20H129v28"/>
+    <path d="M252 81h139v28"/>
+    <path d="M129 166v37"/>
+    <path d="M129 259v32h111"/>
+    <path d="M391 166v125H300"/>
+    <path d="M270 320v22"/>
+    <path d="M270 387v27"/>
+  </g>
+  <g stroke="#b5c2dd" stroke-width="1.4" fill="#fff">
+    <rect x="19" y="112" width="220" height="54" rx="10"/>
+    <rect x="281" y="112" width="220" height="54" rx="10"/>
+    <rect x="19" y="206" width="220" height="53" rx="10" stroke="#92abeb" fill="#e8eeff"/>
+    <rect x="151" y="346" width="238" height="41" rx="10" stroke="#79b3a3" fill="#dcefe7"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="name" x="253" y="44">Caller’s microphone</text>
+    <path stroke="#3359b8" stroke-width="3.5" stroke-linecap="round" d="M79 31v12M84 24v26M89 29v16M94 33v8M99 25v24M104 25v24M109 33v8M114 36v2M119 36v2M124 33v8M129 33v8"/>
+    <path stroke="#3359b8" stroke-width="3.5" stroke-linecap="round" d="M376 31v12M381 24v26M386 29v16M391 33v8M396 25v24M401 25v24M406 33v8M411 36v2M416 36v2M421 33v8"/>
+    <text class="name" x="129" y="146">Transcription</text>
+    <text class="name" x="391" y="146">Turn detection</text>
+    <text class="name blue" x="129" y="239">Language model</text>
+    <text class="note" x="129" y="318">Draft ready</text>
+    <text class="note" x="393" y="318">Turn over</text>
+    <circle cx="270" cy="291" r="26" fill="#294cba"/>
+    <text class="name" style="fill:white" x="270" y="298">and</text>
+    <text class="name green" x="270" y="373">Speech synthesis</text>
+    <text class="name" x="270" y="438">Caller hears reply</text>
+  </g>
+  <path d="M462 167v45" stroke="#9a452b" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M462 265v165h-92" fill="none" stroke="#9a452b" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M370 422v16" stroke="#9a452b" stroke-width="3"/>
+  <text x="462" y="232" text-anchor="middle" class="rust">Interrupt</text>
+  <text x="462" y="254" text-anchor="middle" class="rust">to stop</text>
+</svg>

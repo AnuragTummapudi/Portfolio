@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="262" viewBox="0 0 540 262" role="img" aria-labelledby="title desc">
+  <title id="title">One recording, two phrases</title>
+  <desc id="desc">The key stays down through a silent pause. Both phrases are recorded before the key comes up.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".8" fill="#ccd2de"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="m2 1 4 3-4 3" fill="none" stroke="#486085" stroke-width="1.4"/>
+    </marker>
+    <style>
+      text { font: 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill:#293959 }
+      .name { font-size:20px; font-weight:600 }
+      .note { fill:#4b5b72 }
+      .caption { font:italic 21px Georgia,serif }
+      .blue { fill:#294cba }
+      .rust { fill:#9a452b }
+      .green { fill:#106453 }
+      .wire { fill:none; stroke:#486085; stroke-width:2; marker-end:url(#arrow) }
+      .line { stroke-width:2.3; stroke-linejoin:round; stroke-linecap:round; fill:none }
+    </style>
+  </defs>
+  <rect width="540" height="262" fill="#f7f8fc"/>
+  <rect width="540" height="262" fill="url(#grid)"/>
+  <g stroke="#546586" stroke-width="1.6">
+    <path d="M37 53V200M503 53V200" stroke-dasharray="4 5"/>
+    <path fill="#d6def5" d="M38 23h61q7 0 7 7v16q0 7-7 7H38q-7 0-7-7V30q0-7 7-7Z"/>
+    <rect x="31" y="18" width="75" height="29" rx="7" fill="white"/>
+    <path fill="#d6def5" d="M441 25h61q7 0 7 7v14q0 7-7 7h-61q-7 0-7-7V32q0-7 7-7Z"/>
+    <rect x="434" y="13" width="75" height="29" rx="7" fill="white"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="name" x="68" y="39">↓</text>
+    <text class="name" x="472" y="35">↑</text>
+    <text class="name" x="145" y="41">Press</text>
+    <text class="name" x="381" y="39">Release</text>
+    <text class="caption" x="147" y="92">Let’s ship on Friday</text>
+    <text class="caption" x="413" y="92">after the demo.</text>
+    <rect x="252" y="108" width="78" height="73" fill="#f9e9dc" rx="5"/>
+    <text x="291" y="96" class="rust">pause</text>
+    <path stroke="#9daece" stroke-width="1.3" d="M37 145h466"/>
+    <path stroke="#3359b8" stroke-width="3.5" stroke-linecap="round" d="M50 131v28M55 115v60M60 127v36M65 136v18M70 119v52M75 119v52M80 137v16M85 142v6M90 143v4M95 137v16M100 137v16M105 137v16M110 116v58M115 113v64M120 134v22M125 138v14M130 128v34M135 133v24M140 144v2M145 142v6M150 127v36M155 121v48M160 136v18M165 134v22M170 119v52M175 123v44M180 139v12M185 138v14M190 140v10M195 140v10M200 141v8M205 135v20M210 119v52M215 124v42M220 138v14M225 130v30M230 118v54M235 132v26M240 144v2"/>
+    <path stroke="#ae5b37" stroke-width="3.5" stroke-linecap="round" d="M260 144v2M265 144v2M270 144v2M275 144v2M280 144v2M285 144v2M290 144v2M295 144v2M300 144v2M305 144v2M310 144v2M315 144v2M320 144v2M325 144v2"/>
+    <path stroke="#3359b8" stroke-width="3.5" stroke-linecap="round" d="M340 132v26M345 116v58M350 128v34M355 136v18M360 120v50M365 120v50M370 137v16M375 143v4M380 144v2M385 137v16M390 137v16M395 137v16M400 116v58M405 114v62M410 135v20M415 138v14M420 128v34M425 134v22M430 144v2M435 142v6M440 128v34M445 122v46M450 136v18M455 134v22M460 119v52M465 124v42M470 139v12M475 139v12M480 140v10M485 140v10M490 141v8"/>
+    <path class="line" stroke="#294cba" d="M37 195v10h466v-10"/>
+    <text x="270" y="238" class="name blue">Key held throughout</text>
+  </g>
+</svg>

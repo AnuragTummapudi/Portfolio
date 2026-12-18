@@ -248,8 +248,20 @@ dialog::backdrop {
 .post:first-of-type {
   padding-top: 0;
 }
+.post-summary {
+  display: block;
+  margin-top: 4px;
+  max-width: 50ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
 .post time {
   margin-left: auto;
+  white-space: nowrap;
+}
+.post svg {
+  flex: none;
 }
 .subpage {
   padding-top: 136px;
@@ -265,6 +277,7 @@ dialog::backdrop {
   letter-spacing: -0.01em;
 }
 .prose p,
+.prose ul,
 .prose ol,
 .prose pre {
   margin-bottom: 1.2em;
@@ -272,8 +285,31 @@ dialog::backdrop {
 .prose h2 {
   margin: 1.6em 0 0.65em;
 }
-.prose ol {
+.prose ol,
+.prose ul {
   padding-left: 1.4em;
+  margin-top: 0;
+}
+.prose li + li {
+  margin-top: 0.55em;
+}
+.prose li::marker {
+  color: var(--blue);
+}
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+  font-size: 0.9em;
+}
+.prose img[src^="/writing/"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1.7em;
+  border: 1px solid var(--rule);
+}
+.prose pre code.hljs {
+  padding: 0;
+  background: transparent;
 }
 .prose .byline,
 .prose > a {
@@ -390,8 +426,13 @@ dialog::backdrop {
     width: 15px;
     height: 15px;
   }
-  .post {
-    gap: 9px;
+  .prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+  .prose .byline {
+    text-wrap: balance;
   }
   .dates,
   time {
@@ -424,9 +465,11 @@ dialog::backdrop {
   }
   .post time {
     grid-row: 2;
-    margin: 0;
+    margin: 6px 0 0;
   }
   .post svg {
+    align-self: start;
+    margin-top: 5px;
     grid-column: 2;
     grid-row: 1;
   }

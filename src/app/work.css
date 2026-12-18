@@ -30,12 +30,6 @@
   grid-column: 3;
   grid-row: 1;
 }
-.position > p {
-  margin: 14px 0 0 57px;
-}
-.position > p + ul {
-  margin-top: 8px;
-}
 .position ul {
   padding-left: 16px;
   margin: 14px 0 0 57px;
@@ -258,7 +252,6 @@
 }
 
 @media (max-width: 760px) {
-  .position > p,
   .position ul {
     margin-left: 0;
     font-size: 15px;

@@ -19,7 +19,10 @@ export default function Home() {
           <h2>Writing</h2>
           {posts.map((post) => (
             <Link className="post" key={post.slug} href={`/blog/${post.slug}`}>
-              {post.title}
+              <span>
+                {post.title}
+                <span className="post-summary">{post.description}</span>
+              </span>
               <time dateTime={post.date}>{dateLabel(post.date)}</time>
               <ArrowUpRight size={16} />
             </Link>
