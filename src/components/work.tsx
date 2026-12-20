@@ -12,6 +12,7 @@ import {
   sites,
   type Project,
 } from "@/data/portfolio";
+import { DesignGallery } from "./design-gallery";
 import { Photo } from "./memories";
 import { SiteLink } from "./preview";
 import { MarginSketch } from "./margin-sketch";
@@ -165,7 +166,7 @@ export function Projects({ archive = false }: { archive?: boolean }) {
                   sizes="(max-width: 700px) 90vw, 430px"
                   alt={
                     project.id === "ari"
-                      ? "Ari’s interview room with a voice interviewer and transcript"
+                      ? "Ari, AI voice interviewer, with an illustrated microphone"
                       : `${site.title} home page`
                   }
                 />
@@ -193,6 +194,7 @@ export function Projects({ archive = false }: { archive?: boolean }) {
           </article>
         ))}
       </div>
+      <DesignGallery />
     </section>
   );
 }

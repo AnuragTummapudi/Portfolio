@@ -7,6 +7,7 @@ import hljs from "highlight.js/lib/common";
 import "highlight.js/styles/github.css";
 import { sites } from "@/data/portfolio";
 import { SiteLink } from "@/components/preview";
+import { portfolioCard } from "@/lib/social";
 import { dateLabel, findPost, posts } from "@/lib/writing";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     openGraph: {
+      ...portfolioCard,
       title,
       description,
       type: "article",
       publishedTime: date,
-      images: ["/scenes/spring-day.webp"],
     },
   };
 }

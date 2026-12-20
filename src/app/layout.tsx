@@ -9,6 +9,7 @@ import "./globals.css";
 import "./night.css";
 import "./scenes.css";
 import { users, placements } from "@/data/portfolio";
+import { portfolioCard } from "@/lib/social";
 import { Footer } from "@/components/footer";
 import { Navigation } from "@/components/navigation";
 import { Opening } from "@/components/opening";
@@ -20,9 +21,9 @@ const switzer = localFont({
 });
 const host =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://www.anuragtummapudi.in");
 
 export const metadata: Metadata = {
   metadataBase: new URL(host),
@@ -31,7 +32,8 @@ export const metadata: Metadata = {
     template: "%s · Anurag Tummapudi",
   },
   description: `AI engineer in India with wins and placements at ${placements} hackathons. I build voice agents, LocalFlow and IPLAuction.fun, a cricket auction platform with ${users} users.`,
-  openGraph: { images: ["/scenes/spring-day.webp"] },
+  openGraph: portfolioCard,
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

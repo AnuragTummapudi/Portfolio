@@ -14,6 +14,9 @@ import PortfolioIndex from '../components/PortfolioIndex.astro';
 import { portfolio as p } from '../content';
 import { scenes } from '../scenes/manifest';
 const ui = p.controls;
+const shareTitle = `${p.person.name}, ${p.person.role}`;
+const shareImage = new URL('/anurag-coast.jpg', Astro.site).href;
+const shareAlt = `${shareTitle}. A pixel art fox greets a blue butterfly above the sea.`;
 ---
 <html lang="en" data-stage="loading">
   <head>
@@ -24,8 +27,23 @@ const ui = p.controls;
     <link rel="preload" as="image" href="/scenes/entry-phone.webp" media="(orientation: portrait)" />
     <link rel="preload" as="fetch" href="/models/mounted.glb" crossorigin="anonymous" />
     <link rel="preload" as="fetch" href="/models/selvedge.glb" crossorigin="anonymous" />
-    <title>{p.person.name}, {p.person.role}</title>
+    <title>{shareTitle}</title>
     <meta name="description" content={p.person.summary} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={p.person.name} />
+    <meta property="og:url" content={new URL('/ride', Astro.site).href} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={p.person.summary} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={p.person.summary} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <meta name="theme-color" content="#060505" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js')</script>

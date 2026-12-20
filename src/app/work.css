@@ -141,6 +141,9 @@
 #nmms .project-shot {
   --tone: #98611c;
 }
+#ari .paper img {
+  aspect-ratio: auto;
+}
 #ari .project-shot {
   --angle: 1.3deg;
   --tone: #2c694b;

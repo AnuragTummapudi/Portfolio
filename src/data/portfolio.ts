@@ -11,9 +11,6 @@ import ariImg from "../../public/projects/ari.webp";
 import kinImg from "../../public/projects/kin.webp";
 import quietImg from "../../public/projects/quiet.webp";
 import commoncreditImg from "../../public/projects/commoncredit.webp";
-import aisleImg from "../../public/projects/aisle.webp";
-import enswapImg from "../../public/projects/enswap.webp";
-import rescu3Img from "../../public/projects/rescu3.webp";
 import hacksrmImg from "../../public/photos/hacksrm.webp";
 import iiscImg from "../../public/photos/iisc.webp";
 import ethMumbaiImg from "../../public/photos/eth-mumbai.webp";
@@ -35,7 +32,7 @@ export const placements = 7;
 export type Site = {
   title: string;
   href: string;
-  src: StaticImageData;
+  src?: StaticImageData;
 };
 
 export const sites = {
@@ -102,17 +99,14 @@ export const sites = {
   aisle: {
     title: "Aisle",
     href: `${github}/Aisle`,
-    src: aisleImg,
   },
   enswap: {
     title: "ENSwap",
     href: `${github}/ENSwap-Identity`,
-    src: enswapImg,
   },
   rescu3: {
     title: "Rescu3",
     href: `${github}/Rescu3`,
-    src: rescu3Img,
   },
 } satisfies Record<string, Site>;
 

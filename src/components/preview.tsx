@@ -19,6 +19,8 @@ export function SiteLink({
   site: Site;
   children?: ReactNode;
 }) {
+  if (!site.src) return <a href={site.href}>{children ?? site.title}</a>;
+
   return (
     <Preview
       href={site.href}
